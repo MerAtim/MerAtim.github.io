@@ -1163,6 +1163,22 @@ body { counter-reset: seccion; }
   color: var(--text-soft);
 }
 
+.pd__shot-wide { margin: 0 0 0.5rem; }
+
+.pd__shot-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.pd__shot-wide figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
 .pd__shots-note {
   margin-top: 0.8rem;
   font-size: 0.82rem;

@@ -342,7 +342,7 @@
           <p class="section__tag" data-i18n="sec.proj.tag">Portafolio</p>
           <h2 class="section__title" data-i18n="sec.proj.title">Proyectos destacados</h2>
           <p class="section__sub" data-i18n="sec.proj.sub">
-            Cinco proyectos con arquitectura y tests, de producción a desarrollo activo. Tocá
+            Seis proyectos con arquitectura y tests, de producción a desarrollo activo. Tocá
             <strong>Ver detalle</strong> para el stack completo y las decisiones técnicas.
           </p>
         </div>
@@ -452,9 +452,46 @@
             </div>
           </article>
 
-          <!-- Facturador Fácil -->
+          <!-- Rinde -->
           <article class="pcard reveal">
             <div class="pcard__top pcard__top--a">
+              <span class="pcard__badge" data-i18n="rd01">Personal · online</span>
+              <i class="fas fa-wallet pcard__icon"></i>
+            </div>
+            <div class="pcard__body">
+              <h3>Rinde</h3>
+              <p class="pcard__tagline">Python · FastAPI · React 19</p>
+              <p class="pcard__desc" data-i18n="rd02">
+                Finanzas personales para Argentina que responde una pregunta: ¿me rinde el sueldo?
+                Pesos, dólares y Bitcoin, cuotas, presupuestos y ajuste por inflación. Clean
+                Architecture, más de 1600 tests y una demo pública sin registrarse.
+              </p>
+              <div class="chips">
+                <span class="chip">FastAPI</span>
+                <span class="chip">SQLAlchemy</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">React 19</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Playwright</span>
+                <span class="chip">Cloudflare Workers</span>
+              </div>
+              <div class="pcard__actions">
+                <button class="btn btn--ghost btn--sm js-project" data-project="rinde">
+                  <i class="fas fa-circle-info"></i> <span data-i18n="t222">Ver detalle</span>
+                </button>
+                <a class="btn btn--ghost btn--sm" href="https://rinde.meratim.workers.dev" target="_blank" rel="noopener">
+                  <i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="rd03">Probar la demo</span>
+                </a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/Rinde" target="_blank" rel="noopener">
+                  <i class="fab fa-github"></i> <span data-i18n="t224">Código</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Facturador Fácil -->
+          <article class="pcard reveal">
+            <div class="pcard__top pcard__top--b">
               <span class="pcard__badge" data-i18n="ff01">Personal · En desarrollo</span>
               <i class="fas fa-file-invoice-dollar pcard__icon"></i>
             </div>
@@ -1185,6 +1222,7 @@
         <li data-i18n="t065"><strong>Médicos y pacientes:</strong> alta, edición y baja, con directorios acotados por rol: un Médico solo ve a sus propios pacientes. No se puede dar de baja a nadie con turnos futuros agendados.</li>
         <li data-i18n="t066"><strong>Historia clínica:</strong> registros cargados por el Médico y exportación a texto por el Administrador. Solo se habilita con un turno real, ya ocurrido y no cancelado, y el contenido se guarda <strong>cifrado con AES-256-GCM</strong>, no en texto plano.</li>
         <li data-i18n="t067"><strong>Cuentas de acceso</strong> separadas de las fichas, vinculadas por email, con la unicidad forzada a nivel de base de datos.</li>
+        <li data-i18n="mc08"><strong>Autogestión de turnos:</strong> el Paciente reserva su propio turno, con una duración que el Administrador configura por especialidad, y el sistema impide que dos turnos se pisen aunque no empiecen a la misma hora.</li>
         <li data-i18n="mc01"><strong>Sesiones revocables:</strong> cerrar sesión o cambiar la contraseña invalida los JWT ya emitidos, en lugar de dejarlos vivos hasta que vencen.</li>
         <li data-i18n="mc02"><strong>API REST versionada</strong> bajo <code>/api/v1</code> y documentada con Swagger / OpenAPI.</li>
         <li data-i18n="t068"><strong>Health checks</strong> expuestos con Spring Boot Actuator para chequeos de liveness y readiness de un orquestador.</li>
@@ -1270,6 +1308,8 @@
         <li data-i18n="ff16"><strong>Clientes y productos</strong> guardados en el teléfono, y datos del receptor completados desde el padrón de ARCA.</li>
         <li data-i18n="ff17"><strong>Comprobante para compartir</strong> en PDF, sin salir de la app.</li>
         <li data-i18n="ff18"><strong>Respaldo cifrado</strong> de los datos locales.</li>
+        <li data-i18n="ff29"><strong>Varios celulares por contribuyente</strong>, cada uno con su propio certificado, que traen de ARCA las facturas emitidas desde los otros.</li>
+        <li data-i18n="ff30"><strong>Pasos en ARCA en una sola visita</strong>, con la opción de mandárselos al contador para que los haga por vos.</li>
       </ul>
 
       <h4 data-i18n="t041">Stack</h4>
@@ -1277,12 +1317,12 @@
         <li data-i18n="ff19"><strong>App:</strong> React Native con Expo y TypeScript en modo estricto, con módulos nativos propios en Kotlin.</li>
         <li data-i18n="ff20"><strong>Estructura:</strong> monorepo con pnpm y Turborepo, con el dominio fiscal, la aplicación y la integración con ARCA en paquetes separados.</li>
         <li data-i18n="ff21"><strong>Datos:</strong> SQLite cifrada, sin servidor intermedio.</li>
-        <li data-i18n="ff22"><strong>Calidad:</strong> Vitest para tests unitarios, Maestro para pruebas de punta a punta en emulador y GitHub Actions en cada PR.</li>
+        <li data-i18n="ff22"><strong>Calidad:</strong> Vitest para tests unitarios, Maestro para pruebas de punta a punta en emulador y GitHub Actions en cada PR, que también valida la app en un iPhone simulado.</li>
       </ul>
 
       <h4 data-i18n="t062">Decisiones de arquitectura</h4>
       <ul>
-        <li data-i18n="ff23"><strong>Local first:</strong> la app habla directo con los web services de ARCA. La clave privada se genera en el teléfono, vive en el Keystore de Android y nunca sale del dispositivo.</li>
+        <li data-i18n="ff23"><strong>Local first:</strong> la app habla directo con los web services de ARCA. La clave privada se genera en el teléfono, vive en el Keystore de Android o el Keychain de iOS y nunca sale del dispositivo.</li>
         <li data-i18n="ff24"><strong>Dinero en centavos:</strong> los importes son un value object sobre enteros, no números de punto flotante. Un test recorre miles de precios por alícuota para acotar el redondeo del IVA a un centavo.</li>
         <li data-i18n="ff25"><strong>Modelo de amenazas</strong> escrito y decisiones registradas en ADR. Por ejemplo, la app bloquea las capturas de pantalla porque casi todas las pantallas muestran datos fiscales.</li>
       </ul>
@@ -1293,10 +1333,74 @@
         <li data-i18n="ff27">Probar el flujo completo sin depender de ARCA: las pruebas corren contra un servicio simulado, y la CI comprueba en cada PR que ese simulador no llegue al build publicado, donde daría autorizaciones falsas.</li>
       </ul>
 
-      <p class="pd__note" data-i18n="ff28"><strong>Estado:</strong> en desarrollo. Todavía no está en las tiendas ni validada en iOS, así que por ahora se puede ver el código pero no probar la app.</p>
+      <p class="pd__note" data-i18n="ff28"><strong>Estado:</strong> en desarrollo, preparando la salida a las tiendas: ya tiene la política de privacidad y la ficha de la tienda redactadas y una versión beta para pruebas. Por ahora se puede ver el código pero no descargar la app.</p>
 
       <div class="pd__actions">
         <a class="btn btn--primary btn--sm" href="https://github.com/MerAtim/facturador-facil" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i> <span data-i18n="cm06">Ver repositorio</span>
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <template id="pd-rinde">
+    <div class="pd">
+      <div class="pd__head">
+        <span class="pd__kicker" data-i18n="rd04">Proyecto personal · app web · online</span>
+        <h3>Rinde</h3>
+        <p data-i18n="rd05">
+          Aplicación web de finanzas personales para Argentina y LatAm. Responde una pregunta
+          concreta: ¿me rinde el sueldo? Está pensada para la economía argentina: varios tipos de
+          dólar, inflación, compras en cuotas y billeteras virtuales.
+        </p>
+      </div>
+
+      <figure class="pd__shot-wide">
+        <a href="./assets/rinde-dashboard.png" target="_blank" rel="noopener">
+          <img src="./assets/rinde-dashboard.png" alt="Dashboard de Rinde con el patrimonio de hoy, su evolución en seis meses y los ingresos y gastos de cada mes" data-i18n-alt="rd06" width="2560" height="1600" loading="lazy">
+        </a>
+        <figcaption data-i18n="rd07">El dashboard de una cuenta demo, con datos inventados.</figcaption>
+      </figure>
+
+      <h4 data-i18n="t060">Funcionalidades</h4>
+      <ul>
+        <li data-i18n="rd08"><strong>Cuentas en pesos, dólares y Bitcoin:</strong> efectivo, banco, tarjeta, billeteras virtuales y cripto, con transferencias entre ellas que no cuentan como gasto.</li>
+        <li data-i18n="rd09"><strong>Cotizaciones reales:</strong> dólar oficial, MEP, CCL, blue, tarjeta y cripto, con varias fuentes de respaldo. Cada monto se convierte con la cotización de su día.</li>
+        <li data-i18n="rd10"><strong>Dashboard</strong> con patrimonio, ingresos, gastos y gasto por categoría, también en pesos de hoy, ajustados con el IPC del INDEC.</li>
+        <li data-i18n="rd11"><strong>Compras en cuotas y movimientos recurrentes</strong> que se registran solos cuando vencen.</li>
+        <li data-i18n="rd12"><strong>Presupuestos mensuales</strong> por categoría con alertas al 80 % y al 100 % del tope.</li>
+        <li data-i18n="rd13"><strong>Importación</strong> de movimientos desde el CSV del banco o el resumen PDF de Banco Macro, sin duplicar lo ya cargado y con reglas que categorizan solas.</li>
+        <li data-i18n="rd14"><strong>Privacidad:</strong> se puede descargar todo lo propio en un JSON o borrar la cuenta con todos sus datos, como pide la Ley 25.326.</li>
+      </ul>
+
+      <h4 data-i18n="t041">Stack</h4>
+      <ul>
+        <li data-i18n="rd15"><strong>Backend:</strong> Python 3.15, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2 y PostgreSQL 18.</li>
+        <li data-i18n="rd16"><strong>Frontend:</strong> React 19, TypeScript, Vite, TanStack Query, React Aria y Chart.js, en español e inglés, con modo oscuro y claro.</li>
+        <li data-i18n="rd17"><strong>Infra:</strong> Docker Compose y GitHub Actions; en producción, Cloudflare Workers, Render y Neon, con despliegue automático al integrar en <code>main</code>.</li>
+        <li data-i18n="rd18"><strong>Calidad:</strong> 1230 tests en backend con 98 % de cobertura, 377 en frontend con axe-core y 42 pruebas de punta a punta con Playwright.</li>
+      </ul>
+
+      <h4 data-i18n="t062">Decisiones de arquitectura</h4>
+      <ul>
+        <li data-i18n="rd19"><strong>Monolito modular con Clean Architecture:</strong> cada módulo tiene dominio, aplicación, infraestructura y API, y import-linter verifica la regla de dependencia con 28 contratos en cada cambio.</li>
+        <li data-i18n="rd20"><strong>El dinero nunca es <code>float</code>:</strong> <code>Decimal</code> en Python, <code>NUMERIC</code> en PostgreSQL y strings en JSON. Las conversiones se calculan al consultar y dicen qué cotización usaron.</li>
+        <li data-i18n="rd21"><strong>Patrones donde resuelven algo concreto:</strong> Chain of Responsibility para las fuentes de cotizaciones, Strategy para los formatos de importación y Specification para las reglas de categoría.</li>
+        <li data-i18n="rd22"><strong>36 decisiones registradas en ADR</strong>, con alternativas y costos, y un modelo de amenazas STRIDE.</li>
+      </ul>
+
+      <h4 data-i18n="t042">Lo más interesante que resolví</h4>
+      <ul>
+        <li data-i18n="rd23">Leer el resumen PDF del banco sin abrir una puerta de ataque: se procesa en un proceso aislado con tope de memoria, CPU y tiempo, y nada entra si las líneas no cierran con los totales del resumen.</li>
+        <li data-i18n="rd24">Sostener producción en planes gratuitos: respaldos diarios cifrados que se prueban restaurándolos antes de guardarse, y una API que solo atiende pedidos que llegan por el Worker de Cloudflare.</li>
+        <li data-i18n="rd25">Una demo sin registro: cada visita recibe su propia cuenta con tres meses de datos, cargada por los mismos casos de uso que cualquier dato, que se borra sola a las dos horas.</li>
+      </ul>
+
+      <div class="pd__actions">
+        <a class="btn btn--primary btn--sm" href="https://rinde.meratim.workers.dev" target="_blank" rel="noopener">
+          <i class="fas fa-arrow-up-right-from-square"></i> <span data-i18n="rd03">Probar la demo</span>
+        </a>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/Rinde" target="_blank" rel="noopener">
           <i class="fab fa-github"></i> <span data-i18n="cm06">Ver repositorio</span>
         </a>
       </div>
