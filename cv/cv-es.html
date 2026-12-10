@@ -6,14 +6,14 @@
 <style>
   /* CV optimizado para ATS: una sola columna, sin tablas, sin imagenes,
      sin cajas de texto, encabezados estandar y texto seleccionable. */
-  @page { size: A4; margin: 13mm 14mm; }
+  @page { size: A4; margin: 11mm 14mm; }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 9.6pt;
-    line-height: 1.38;
+    line-height: 1.32;
     color: #000;
     background: #fff;
   }
@@ -64,8 +64,8 @@
   .tech { font-size: 8.9pt; margin-bottom: 2pt; }
 
   /* Evita que un bloque se corte entre paginas */
-  .role, .skills p { page-break-inside: avoid; }
-  h2 { page-break-after: avoid; }
+  li, .skills p { page-break-inside: avoid; }
+  h2, h3, .meta, .tech { page-break-after: avoid; }
 </style>
 </head>
 <body>
@@ -155,13 +155,22 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
 </div>
 
 <div class="role">
+  <h3>Rinde &mdash; Finanzas personales para Argentina</h3>
+  <p class="tech">Python 3.15, FastAPI, SQLAlchemy 2, PostgreSQL 18, React 19, TypeScript, Playwright, Cloudflare Workers &middot; rinde.meratim.workers.dev &middot; github.com/MerAtim/Rinde</p>
+  <ul>
+    <li>Monolito modular con Clean Architecture, con la regla de dependencia verificada por import-linter (28 contratos) en cada cambio, y 36 decisiones registradas en ADR.</li>
+    <li>Cuentas en pesos, dólares y Bitcoin con cotizaciones reales, ajuste por inflación con el IPC del INDEC, cuotas, presupuestos e importación del resumen PDF del banco en un proceso aislado.</li>
+    <li>1230 tests en backend (98 % de cobertura), 377 en frontend con axe-core y 42 pruebas de punta a punta; en producción con respaldos diarios cifrados, CodeQL y modelo de amenazas STRIDE.</li>
+  </ul>
+</div>
+
+<div class="role">
   <h3>CapyMeal &mdash; Diario personal de comidas (PWA)</h3>
   <p class="tech">Vue 3, Laravel 12, PostgreSQL, Docker, GitHub Actions &middot; capy-meal.vercel.app &middot; github.com/CapyMeal/CapyMeal</p>
   <ul>
     <li>Cookie httpOnly cross-origin, login OAuth2 con Google y Microsoft y verificación en dos pasos (2FA, TOTP).</li>
     <li>Migración del token de sesión desde localStorage a cookie httpOnly a partir de un hallazgo de seguridad, resolviendo incompatibilidades reales de Sanctum en una arquitectura cross-origin.</li>
-    <li>Endurecimiento de seguridad (CSP en modo bloqueo, rate limiting, rechazo de contraseñas filtradas) y soporte bilingüe español/inglés de punta a punta.</li>
-    <li>PWA instalable offline y APK de Android; CI/CD con tests y lint obligatorios por pull request y monitoreo con Sentry.</li>
+    <li>Endurecimiento de seguridad (CSP en modo bloqueo, rate limiting, rechazo de contraseñas filtradas); PWA offline, APK de Android y CI/CD con tests obligatorios por pull request.</li>
   </ul>
 </div>
 
