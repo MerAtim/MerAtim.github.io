@@ -4,42 +4,42 @@
    ========================================================= */
 
 /* ===== TOKENS =====
-   Paleta cálida editorial. El modo claro es el principal;
+   Paleta azul marino con detalle dorado. El modo claro es el principal;
    el oscuro es una derivación en la misma familia de tonos.
-   Los acentos claros (rosa, champagne) nunca llevan texto encima:
-   para eso están las variantes profundas, medidas contra WCAG AA.
+   Los acentos claros (azul lavado, dorado) nunca llevan texto encima:
+   el texto va en las variantes profundas, medidas contra WCAG AA.
    ===== */
 :root {
   /* Superficies */
-  --bg:            #F8F4F0;   /* crema cálido */
-  --bg-alt:        #EDE6DF;   /* arena suave  */
+  --bg:            #F6F6F3;   /* blanco hueso */
+  --bg-alt:        #E9E9E2;   /* piedra suave */
   --surface:       #FFFFFF;
-  --surface-2:     #F3EDE7;
-  --border:        rgba(44, 42, 41, 0.10);
-  --border-strong: rgba(44, 42, 41, 0.22);
-  --rule:          #C9B8A8;   /* champagne, solo líneas */
+  --surface-2:     #EFEFEA;
+  --border:        rgba(34, 37, 43, 0.10);
+  --border-strong: rgba(34, 37, 43, 0.22);
+  --rule:          #C2A766;   /* dorado, solo líneas */
 
   /* Texto */
-  --text:      #2C2A29;       /* carbón profundo  13.05:1 */
-  --text-soft: #6B6560;       /* gris taupe        5.25:1 */
-  --text-dim:  #6D6762;       /* pasa sobre crema y sobre arena */
+  --text:      #22252B;       /* grafito          14.18:1 */
+  --text-soft: #585F6B;       /* gris pizarra      5.94:1 */
+  --text-dim:  #5B626E;       /* pasa sobre hueso y sobre piedra */
 
   /* Acentos */
-  --accent:      #976350;     /* terracota tinta   4.55:1 — links y texto */
-  --accent-chip: #8C5C4A;     /* sobre el lavado rosa   4.51:1 */
-  --accent-solid:#A06955;     /* fondo de botón    4.52:1 con blanco */
-  --accent-soft: #C9A9A6;     /* rosa empolvado — rellenos, nunca texto */
-  --accent-wash: #F0E4E1;     /* rosa lavado para fondos suaves */
+  --accent:      #2B4170;     /* azul marino       9.27:1 — links y texto */
+  --accent-chip: #2B4170;     /* sobre el azul lavado   8.10:1 */
+  --accent-solid:#2B4170;     /* fondo de botón   10.03:1 con blanco */
+  --accent-soft: #A9B6D1;     /* azul niebla — rellenos, nunca texto */
+  --accent-wash: #E3E7F0;     /* azul lavado para fondos suaves */
   --on-accent:   #FFFFFF;
 
   /* Tonos planos para las tarjetas de proyecto (sin degradados) */
-  --tone-a: #A06955;
-  --tone-b: #C9A9A6;
-  --tone-c: #8C8175;
-  --tone-d: #C9B8A8;
-  --tone-e: #3A3634;
+  --tone-a: #2B4170;
+  --tone-b: #A9B6D1;
+  --tone-c: #5C6B85;
+  --tone-d: #D9C79A;
+  --tone-e: #1E2638;
 
-  --nav-bg: rgba(248, 244, 240, 0.86);
+  --nav-bg: rgba(246, 246, 243, 0.86);
 
   /* Tipografía */
   --font-display: 'Satoshi', 'Plus Jakarta Sans', -apple-system, sans-serif;
@@ -52,44 +52,44 @@
   --radius: 10px;
   --radius-lg: 14px;
 
-  /* Sombras suaves y cálidas, nunca negras */
-  --shadow-sm: 0 1px 2px rgba(44, 42, 41, 0.05);
-  --shadow-md: 0 6px 18px rgba(44, 42, 41, 0.07);
-  --shadow-lg: 0 18px 44px rgba(44, 42, 41, 0.10);
+  /* Sombras suaves con un dejo azul, nunca negras */
+  --shadow-sm: 0 1px 2px rgba(30, 38, 56, 0.05);
+  --shadow-md: 0 6px 18px rgba(30, 38, 56, 0.07);
+  --shadow-lg: 0 18px 44px rgba(30, 38, 56, 0.10);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 0.18s var(--ease);
   --t: 0.3s var(--ease);
 }
 
-/* Modo oscuro: mismo mundo cromático, sin azules */
+/* Modo oscuro: azul noche, con el mismo acento aclarado */
 :root[data-theme="dark"] {
-  --bg:            #1A1614;
-  --bg-alt:        #221D1A;
-  --surface:       #241F1C;
-  --surface-2:     #2E2724;
-  --border:        rgba(242, 235, 228, 0.12);
-  --border-strong: rgba(242, 235, 228, 0.26);
-  --rule:          #6A5B4E;
+  --bg:            #12151C;
+  --bg-alt:        #171B24;
+  --surface:       #1C212C;
+  --surface-2:     #252B38;
+  --border:        rgba(232, 236, 243, 0.12);
+  --border-strong: rgba(232, 236, 243, 0.26);
+  --rule:          #6B5D3A;
 
-  --text:      #F2EBE4;       /* 15.21:1 */
-  --text-soft: #C3B8AE;       /*  9.23:1 */
-  --text-dim:  #97897E;       /*  5.30:1 */
+  --text:      #E8ECF3;       /* 15.42:1 */
+  --text-soft: #B4BCCB;       /*  9.56:1 */
+  --text-dim:  #8E97A9;       /*  6.22:1 */
 
-  --accent:      #E0A88F;     /*  8.70:1 */
-  --accent-chip: #E0A88F;
-  --accent-solid:#C08A72;
-  --accent-soft: #8A6155;
-  --accent-wash: #2F2522;
-  --on-accent:   #1A1614;
+  --accent:      #9DB4E8;     /*  8.81:1 */
+  --accent-chip: #9DB4E8;
+  --accent-solid:#8AA4DE;
+  --accent-soft: #3A4E7A;
+  --accent-wash: #1F2740;
+  --on-accent:   #12151C;
 
-  --tone-a: #A06955;
-  --tone-b: #8A6155;
-  --tone-c: #6A6058;
-  --tone-d: #6A5B4E;
-  --tone-e: #0F0D0C;
+  --tone-a: #34508A;
+  --tone-b: #8DA2CC;
+  --tone-c: #4A5568;
+  --tone-d: #B9A26A;
+  --tone-e: #0A0C11;
 
-  --nav-bg: rgba(26, 22, 20, 0.86);
+  --nav-bg: rgba(18, 21, 28, 0.86);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30);
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.38);
@@ -98,15 +98,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --bg: #1A1614;  --bg-alt: #221D1A;  --surface: #241F1C;  --surface-2: #2E2724;
-    --border: rgba(242,235,228,.12);  --border-strong: rgba(242,235,228,.26);
-    --rule: #6A5B4E;
-    --text: #F2EBE4;  --text-soft: #C3B8AE;  --text-dim: #97897E;
-    --accent: #E0A88F;  --accent-chip: #E0A88F;  --accent-solid: #C08A72;  --accent-soft: #8A6155;
-    --accent-wash: #2F2522;  --on-accent: #1A1614;
-    --tone-a: #A06955;  --tone-b: #8A6155;  --tone-c: #6A6058;
-    --tone-d: #6A5B4E;  --tone-e: #0F0D0C;
-    --nav-bg: rgba(26, 22, 20, 0.86);
+    --bg: #12151C;  --bg-alt: #171B24;  --surface: #1C212C;  --surface-2: #252B38;
+    --border: rgba(232,236,243,.12);  --border-strong: rgba(232,236,243,.26);
+    --rule: #6B5D3A;
+    --text: #E8ECF3;  --text-soft: #B4BCCB;  --text-dim: #8E97A9;
+    --accent: #9DB4E8;  --accent-chip: #9DB4E8;  --accent-solid: #8AA4DE;  --accent-soft: #3A4E7A;
+    --accent-wash: #1F2740;  --on-accent: #12151C;
+    --tone-a: #34508A;  --tone-b: #8DA2CC;  --tone-c: #4A5568;
+    --tone-d: #B9A26A;  --tone-e: #0A0C11;
+    --nav-bg: rgba(18, 21, 28, 0.86);
     --shadow-sm: 0 1px 2px rgba(0,0,0,.30);
     --shadow-md: 0 6px 18px rgba(0,0,0,.38);
     --shadow-lg: 0 18px 44px rgba(0,0,0,.48);
@@ -500,15 +500,15 @@ p { text-wrap: pretty; }
   background: var(--accent-solid);
   border-color: transparent;
   transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(160, 105, 85, 0.22);
+  box-shadow: 0 10px 22px rgba(43, 65, 112, 0.22);
 }
 
 /* Terminal decorativa del hero */
 .terminal {
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(242, 235, 228, 0.14);
-  background: #241F1C;   /* siempre oscura, en los dos temas */
-  color: #F2EBE4;
+  border: 1px solid rgba(232, 236, 243, 0.14);
+  background: #1C212C;   /* siempre oscura, en los dos temas */
+  color: #E8ECF3;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
@@ -522,8 +522,8 @@ p { text-wrap: pretty; }
   align-items: center;
   gap: 0.45rem;
   padding: 0.75rem 1rem;
-  background: #2E2724;
-  border-bottom: 1px solid rgba(242, 235, 228, 0.10);
+  background: #252B38;
+  border-bottom: 1px solid rgba(232, 236, 243, 0.10);
 }
 
 .terminal__dot { width: 11px; height: 11px; border-radius: 50%; }
@@ -535,7 +535,7 @@ p { text-wrap: pretty; }
   margin-left: 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  color: #9A8D82;
+  color: #8E97A8;
 }
 
 .terminal__body {
@@ -546,10 +546,10 @@ p { text-wrap: pretty; }
   overflow-x: auto;
 }
 
-.terminal__body .k { color: #E0A88F; }
-.terminal__body .s { color: #C9B8A8; }
-.terminal__body .p { color: #97897E; }
-.terminal__body .c { color: #97897E; font-style: italic; }
+.terminal__body .k { color: #9DB4E8; }
+.terminal__body .s { color: #D9C79A; }
+.terminal__body .p { color: #8A93A5; }
+.terminal__body .c { color: #8A93A5; font-style: italic; }
 
 /* ===== SECCIONES ===== */
 .section { padding: 6rem 0; position: relative; }
@@ -648,10 +648,10 @@ body { counter-reset: seccion; }
   font-size: 0.6rem;
   color: #fff;
   background: var(--accent-solid);
-  box-shadow: 0 0 0 5px var(--bg), 0 4px 12px rgba(160, 105, 85, 0.22);
+  box-shadow: 0 0 0 5px var(--bg), 0 4px 12px rgba(43, 65, 112, 0.22);
 }
 
-.section--alt .tl-item__dot { box-shadow: 0 0 0 5px var(--bg-alt), 0 4px 12px rgba(160, 105, 85, 0.22); }
+.section--alt .tl-item__dot { box-shadow: 0 0 0 5px var(--bg-alt), 0 4px 12px rgba(43, 65, 112, 0.22); }
 
 .card {
   padding: 1.5rem 1.6rem;
@@ -806,12 +806,12 @@ body { counter-reset: seccion; }
   position: relative;
   z-index: 1;
   font-size: 2.4rem;
-  color: #F8F4F0;
+  color: #F6F6F3;
 }
 
 /* Sobre los tonos claros el icono va en carbón, para que no se lave. */
 .pcard__top--b .pcard__icon,
-.pcard__top--d .pcard__icon { color: #2C2A29; }
+.pcard__top--d .pcard__icon { color: #22252B; }
 
 .pcard__badge {
   position: absolute;
@@ -819,7 +819,7 @@ body { counter-reset: seccion; }
   z-index: 2;
   padding: 0.24rem 0.65rem;
   border-radius: 999px;
-  background: rgba(28, 24, 22, 0.62);
+  background: rgba(18, 21, 28, 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -897,7 +897,7 @@ body { counter-reset: seccion; }
   font-size: 1.1rem;
   color: #fff;
   background: var(--accent-solid);
-  box-shadow: 0 6px 18px rgba(160, 105, 85, 0.22);
+  box-shadow: 0 6px 18px rgba(43, 65, 112, 0.22);
 }
 
 .win:nth-child(2) .win__icon { background: var(--tone-c); }
@@ -1007,7 +1007,7 @@ body { counter-reset: seccion; }
 .field textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(160, 105, 85, 0.22);
+  box-shadow: 0 0 0 3px rgba(43, 65, 112, 0.22);
 }
 
 .form .btn { width: 100%; margin-top: 1.1rem; }
@@ -1219,7 +1219,7 @@ body { counter-reset: seccion; }
   place-items: center;
   background: var(--accent-solid);
   color: #fff;
-  box-shadow: 0 10px 26px rgba(160, 105, 85, 0.22);
+  box-shadow: 0 10px 26px rgba(43, 65, 112, 0.22);
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
@@ -1338,7 +1338,7 @@ code {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(150deg, rgba(160, 105, 85, 0.12), transparent 45%);
+  background: linear-gradient(150deg, rgba(43, 65, 112, 0.12), transparent 45%);
 }
 
 .hero__photo::after {
@@ -1631,26 +1631,26 @@ code {
    Se apaga solo si el sistema pide menos movimiento o si el
    dispositivo no tiene puntero (no tiene sentido en táctil).
    ========================================================= */
-/* Los tonos cambian con el tema: sobre crema hacen falta terracotas
-   (el rosa y el champagne se pierden en el fondo), y sobre el carbón
-   funcionan los tonos claros. */
+/* Los tonos cambian con el tema: sobre el fondo claro hacen falta el
+   marino y el dorado profundo (los tonos lavados se pierden), y sobre el
+   azul noche funcionan los tonos claros. */
 :root {
-  --chispa-1: #A06955;
-  --chispa-2: #8C5C4A;
-  --chispa-3: #C08A72;
+  --chispa-1: #2B4170;
+  --chispa-2: #C2A766;
+  --chispa-3: #5C6B85;
 }
 
 :root[data-theme="dark"] {
-  --chispa-1: #E0A88F;
-  --chispa-2: #C9B8A8;
-  --chispa-3: #F2EBE4;
+  --chispa-1: #9DB4E8;
+  --chispa-2: #D9C79A;
+  --chispa-3: #E8ECF3;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --chispa-1: #E0A88F;
-    --chispa-2: #C9B8A8;
-    --chispa-3: #F2EBE4;
+    --chispa-1: #9DB4E8;
+    --chispa-2: #D9C79A;
+    --chispa-3: #E8ECF3;
   }
 }
 
@@ -1665,14 +1665,14 @@ code {
 
 .hero__name:hover .grad-text {
   text-shadow:
-    0 0 22px rgba(201, 169, 166, 0.55),
-    0 0 44px rgba(201, 184, 168, 0.35);
+    0 0 22px rgba(169, 182, 209, 0.55),
+    0 0 44px rgba(194, 167, 102, 0.35);
 }
 
 :root[data-theme="dark"] .hero__name:hover .grad-text {
   text-shadow:
-    0 0 22px rgba(224, 168, 143, 0.45),
-    0 0 48px rgba(224, 168, 143, 0.25);
+    0 0 22px rgba(157, 180, 232, 0.45),
+    0 0 48px rgba(157, 180, 232, 0.25);
 }
 
 .chispa {

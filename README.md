@@ -70,7 +70,7 @@ python -m http.server 8000
 
 La imagen que muestran LinkedIn y WhatsApp al compartir el enlace se arma desde
 `tools/og-card.html`. Se abre en el navegador y se captura a 1200x630 sobre
-`assets/og-image.png`.
+`assets/og-image-azul.png`.
 
 Si la cambiás, **renombrá el archivo**: LinkedIn cachea las imágenes por URL y no
 las refresca aunque uses el Post Inspector. Cambiar el nombre es lo único que lo

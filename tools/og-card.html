@@ -14,9 +14,9 @@
     height: 630px;
     overflow: hidden;
     position: relative;
-    background: #F8F4F0;
+    background: #F6F6F3;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    color: #2C2A29;
+    color: #22252B;
   }
 
   .orb {
@@ -25,15 +25,15 @@
     filter: blur(90px);
   }
   .orb--1 { width: 560px; height: 560px; top: -200px; right: -140px;
-            background: #F0E4E1; filter: blur(110px); }
+            background: #E3E7F0; filter: blur(110px); }
   .orb--2 { width: 460px; height: 460px; bottom: -220px; left: -140px;
-            background: #EDE6DF; filter: blur(110px); }
+            background: #E9E9E2; filter: blur(110px); }
 
   .grid {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(44,42,41,.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(44,42,41,.07) 1px, transparent 1px);
+      linear-gradient(rgba(30,38,56,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,38,56,.07) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse 80% 70% at 40% 50%, #000 20%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse 80% 70% at 40% 50%, #000 20%, transparent 80%);
@@ -52,10 +52,10 @@
   .eyebrow {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 8px 18px 8px 14px;
-    border: 1px solid rgba(44,42,41,.14);
+    border: 1px solid rgba(30,38,56,.14);
     border-radius: 999px;
     background: #FFFFFF;
-    font-size: 19px; color: #6B6560;
+    font-size: 19px; color: #585F6B;
     margin-bottom: 26px;
   }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: #7C8A5C;
@@ -65,27 +65,27 @@
        line-height: 1.02; letter-spacing: -.035em; margin-bottom: 16px; }
 
   .role { font-family: 'IBM Plex Mono', monospace; font-size: 24px;
-          color: #976350; margin-bottom: 32px; letter-spacing: .01em; }
+          color: #2B4170; margin-bottom: 32px; letter-spacing: .01em; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 10px; max-width: 660px; }
   .chip { padding: 8px 16px; border-radius: 999px; font-size: 18px; font-weight: 500;
-          border: 1px solid #C9B8A8; background: #FFFFFF; color: #6B6560; }
+          border: 1px solid #C2A766; background: #FFFFFF; color: #585F6B; }
 
   .photo {
     width: 380px; height: 380px;
     border-radius: 18px; overflow: hidden;
-    border: 1px solid rgba(44,42,41,.14);
-    box-shadow: 0 24px 60px rgba(44,42,41,.16);
+    border: 1px solid rgba(30,38,56,.14);
+    box-shadow: 0 24px 60px rgba(30,38,56,.16);
     position: relative;
   }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .photo::after { content:""; position:absolute; inset:0;
-                  background: linear-gradient(150deg, rgba(160,105,85,.12), transparent 45%); }
+                  background: linear-gradient(150deg, rgba(43,65,112,.12), transparent 45%); }
 
   .url {
     position: absolute; left: 68px; bottom: 46px; z-index: 3;
     font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 500;
-    color: #976350; letter-spacing: .04em;
+    color: #2B4170; letter-spacing: .04em;
   }
 </style>
 </head>

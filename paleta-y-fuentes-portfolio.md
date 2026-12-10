@@ -5,21 +5,25 @@
 
 ## Paleta de colores
 
+Azul marino con detalle dorado (diciembre 2026). Los valores exactos, con su
+contraste medido y la versión para modo oscuro, están en `css/style.css`.
+
 | Uso                    | Color              | Hex       |
 |------------------------|--------------------|-----------|
-| Fondo principal        | Crema cálido       | `#F8F4F0` |
-| Fondo secundario       | Arena suave        | `#EDE6DF` |
-| Texto principal        | Carbón profundo    | `#2C2A29` |
-| Texto secundario       | Gris taupe         | `#6B6560` |
-| Acento principal       | Rosa empolvado     | `#C9A9A6` |
-| Acento secundario      | Terracota suave    | `#B07D6A` |
-| Detalle de lujo        | Champagne dorado   | `#C9B8A8` |
+| Fondo principal        | Blanco hueso       | `#F6F6F3` |
+| Fondo secundario       | Piedra suave       | `#E9E9E2` |
+| Texto principal        | Grafito            | `#22252B` |
+| Texto secundario       | Gris pizarra       | `#585F6B` |
+| Acento principal       | Azul marino        | `#2B4170` |
+| Acento suave           | Azul niebla        | `#A9B6D1` |
+| Detalle                | Dorado             | `#C2A766` |
 
 ### Cómo usarla
-- **Fondos**: `#F8F4F0` o `#EDE6DF`
-- **Tipografía**: texto principal `#2C2A29`, secundario `#6B6560`
-- **Botones / links / acentos**: `#C9A9A6` (hover → `#B07D6A`)
-- **Detalles finos** (líneas, iconos, bordes): `#C9B8A8`
+- **Fondos**: `#F6F6F3` o `#E9E9E2`
+- **Tipografía**: texto principal `#22252B`, secundario `#585F6B`
+- **Botones / links / acentos**: `#2B4170`
+- **Rellenos suaves**: `#A9B6D1` y `#E3E7F0`, nunca con texto encima en otro color que el marino o el grafito
+- **Detalles finos** (líneas, bordes): `#C2A766`
 
 ---
 
