@@ -185,9 +185,9 @@ window.I18N = { en: {
   "rd25": "A demo with no sign-up: every visit gets its own account with three months of data, loaded through the same use cases as any real data, which deletes itself after two hours.",
 
   /* --- Facturador Fácil --- */
-  "ff01": "Personal · In development",
-  "ff02": "Mobile app to issue Argentine electronic invoices (ARCA) with no hassle: you enter the price you charge and it works out the net amount and VAT. No backend in between, and the private key is generated on the phone. Not published in the app stores yet.",
-  "ff03": "Personal project · mobile app · in development",
+  "ff01": "Personal · In production",
+  "ff02": "Mobile app to issue Argentine electronic invoices (ARCA) with no hassle: you enter the price you charge and it works out the net amount and VAT. No backend in between, and the private key is generated on the phone. In production, distributed as an Android APK.",
+  "ff03": "Personal project · mobile app · in production",
   "ff04": "A mobile app to issue electronic invoices through ARCA, Argentina's tax agency. It comes from the limits of the official tool: for an A invoice you have to work out the net amount by hand from the final price. Here you enter what you charge and the app does the rest.",
   "ff05": "The path of an invoice",
   "ff06": "From the tax ID, the app fills in the customer's details",
@@ -212,7 +212,7 @@ window.I18N = { en: {
   "ff25": "<strong>Written threat model</strong> and decisions recorded in ADRs. For example, the app blocks screenshots because almost every screen shows tax data.",
   "ff26": "Signing requests to ARCA from React Native, whose Hermes engine ships without Node's or the browser's cryptography tools. I validated it on an Android emulator against ARCA's test environment.",
   "ff27": "Testing the whole flow without depending on ARCA: the tests run against a simulated service, and CI checks on every PR that the simulator cannot reach the published build, where it would produce fake authorisations.",
-  "ff28": "<strong>Status:</strong> in development and getting ready for the app stores: the privacy policy and store listing are written and there is a beta build for testing. For now you can read the code but not download the app.",
+  "ff28": "<strong>Status:</strong> in production. It issues real invoices through ARCA and is distributed as an Android APK; it is not in the app stores yet.",
   "ff29": "<strong>Several phones per taxpayer</strong>, each with its own certificate, that fetch from ARCA the invoices issued on the others.",
   "ff30": "<strong>ARCA setup steps in a single visit</strong>, with the option to send them to your accountant to do for you.",
 
