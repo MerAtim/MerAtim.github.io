@@ -78,8 +78,8 @@
 <h2>Professional Summary</h2>
 <p>
 Full stack developer with hands-on experience on real teams, gained through internships in software
-development, testing and agile coordination. I work on the backend with Java and Spring Boot, and with
-PHP and Laravel on a production platform; on the frontend with Vue 3 and React. I develop with unit and
+development, testing and agile coordination. I work on the backend with Java and Spring Boot, including
+microservices with Spring Cloud and Kafka, and with PHP and Laravel on a production platform; on the frontend with Vue 3 and React. I develop with unit and
 integration tests, layered architecture and continuous deployment. University Technical Degree in
 Programming (UTN). English at C1 level. Focused on backend and full stack roles.
 </p>
@@ -87,12 +87,12 @@ Programming (UTN). English at C1 level. Focused on backend and full stack roles.
 <h2>Technical Skills</h2>
 <div class="skills">
   <p><strong>Languages:</strong> Java, PHP, JavaScript, TypeScript, Python, SQL, HTML5, CSS3</p>
-  <p><strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Laravel, Eloquent ORM, FastAPI, SQLAlchemy, REST APIs, JWT, Keycloak SSO, Laravel Sanctum, Maven</p>
+  <p><strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Spring Cloud (Gateway, Eureka, OpenFeign), Resilience4j, Apache Kafka, Laravel, Eloquent ORM, FastAPI, SQLAlchemy, REST APIs, JWT, Keycloak SSO, Laravel Sanctum, Maven</p>
   <p><strong>Frontend:</strong> Vue 3 (Composition API), React 18, Vite, Tailwind CSS, Vuetify, Vue Router, Axios</p>
   <p><strong>Databases:</strong> PostgreSQL, MySQL, MariaDB, MongoDB, Hibernate/JPA, Flyway, versioned migrations</p>
   <p><strong>Testing and quality:</strong> JUnit, Mockito, Testcontainers, PHPUnit, Vitest, React Testing Library, Playwright, mutation testing (Infection, Stryker), PHPStan, JaCoCo, manual testing and QA</p>
   <p><strong>DevOps and deployment:</strong> Docker, Docker Compose, GitHub Actions (CI/CD), Render, Vercel, Git, GitHub, Postman, Sentry</p>
-  <p><strong>Architecture and methodologies:</strong> Hexagonal architecture, Clean Architecture, SOLID, Controller-Service-Repository pattern, DTOs, Scrum, Git Flow, code review, Jira</p>
+  <p><strong>Architecture and methodologies:</strong> Microservices, Saga, Transactional Outbox, hexagonal architecture, Clean Architecture, SOLID, Controller-Service-Repository pattern, DTOs, Scrum, Git Flow, code review, Jira</p>
 </div>
 
 <h2>Professional Experience</h2>
@@ -155,11 +155,20 @@ Programming (UTN). English at C1 level. Focused on backend and full stack roles.
 </div>
 
 <div class="role">
+  <h3>CapyPedidos &mdash; Online store with orders as microservices</h3>
+  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j &middot; github.com/MerAtim/CapyPedidos</p>
+  <ul>
+    <li>Five services with a Gateway, Eureka and a database per service (MongoDB, PostgreSQL); OpenFeign with retries and a circuit breaker.</li>
+    <li>Choreographed Saga over Kafka with compensation, Transactional Outbox and idempotent consumers with a dead-letter topic.</li>
+    <li>69 tests with Testcontainers against real MongoDB, PostgreSQL and Kafka, plus WireMock to test resilience.</li>
+  </ul>
+</div>
+
+<div class="role">
   <h3>Rinde &mdash; Personal finance for Argentina</h3>
-  <p class="tech">Python 3.15, FastAPI, SQLAlchemy 2, PostgreSQL 18, React 19, TypeScript, Playwright, Cloudflare Workers &middot; rinde.meratim.workers.dev &middot; github.com/MerAtim/Rinde</p>
+  <p class="tech">Python, FastAPI, PostgreSQL, React 19, TypeScript, Cloudflare Workers &middot; rinde.meratim.workers.dev &middot; github.com/MerAtim/Rinde</p>
   <ul>
     <li>Modular monolith with Clean Architecture, with the dependency rule enforced by import-linter (28 contracts) on every change, and 36 decisions recorded in ADRs.</li>
-    <li>Accounts in pesos, dollars and Bitcoin with real exchange rates, inflation adjustment using INDEC's CPI, instalments, budgets and bank PDF statement import in an isolated process.</li>
     <li>1,230 backend tests (98% coverage), 377 frontend tests with axe-core and 42 end-to-end tests; in production with daily encrypted backups, CodeQL and a STRIDE threat model.</li>
   </ul>
 </div>
@@ -169,8 +178,7 @@ Programming (UTN). English at C1 level. Focused on backend and full stack roles.
   <p class="tech">Vue 3, Laravel 12, PostgreSQL, Docker, GitHub Actions &middot; capy-meal.vercel.app &middot; github.com/CapyMeal/CapyMeal</p>
   <ul>
     <li>httpOnly cross-origin cookie, OAuth2 login with Google and Microsoft, and two-factor authentication (2FA, TOTP).</li>
-    <li>Migrated the session token from localStorage to an httpOnly cookie following a security finding, resolving real Sanctum incompatibilities in a cross-origin architecture.</li>
-    <li>Security hardening (enforced CSP, rate limiting, leaked-password rejection); offline PWA, Android APK and CI/CD with mandatory tests on every pull request.</li>
+    <li>Enforced CSP, rate limiting and leaked-password rejection; offline PWA, Android APK and CI/CD with tests per PR.</li>
   </ul>
 </div>
 
