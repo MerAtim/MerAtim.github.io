@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maria Mercedes Atim | Desarrolladora Full Stack</title>
-  <meta name="description" content="Portafolio de Maria Mercedes Atim, desarrolladora full stack junior. Java, Spring Boot, PHP, Laravel, Vue 3 y React, con foco en testing, arquitectura limpia y CI/CD.">
+  <meta name="description" content="Portafolio de Maria Mercedes Atim, desarrolladora full stack junior. Java, Spring Boot y microservicios, PHP, Laravel, Vue 3 y React, con foco en testing, arquitectura limpia y CI/CD.">
   <meta name="keywords" content="desarrolladora full stack, java, spring boot, laravel, php, vue, react, postgresql, docker, testing, portfolio, argentina">
   <meta name="author" content="Maria Mercedes Atim">
   <meta name="theme-color" content="#F6F6F3">
@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="Maria Mercedes Atim">
   <meta property="og:url" content="https://meratim.github.io/">
   <meta property="og:title" content="Maria Mercedes Atim | Desarrolladora Full Stack">
-  <meta property="og:description" content="Java, Spring Boot, PHP, Laravel, Vue 3 y React. Testing, arquitectura limpia y CI/CD en proyectos reales.">
+  <meta property="og:description" content="Java, Spring Boot y microservicios, PHP, Laravel, Vue 3 y React. Testing, arquitectura limpia y CI/CD en proyectos reales.">
   <meta property="og:locale" content="es_AR">
   <meta property="og:image" content="https://meratim.github.io/assets/og-image-azul.png">
   <meta property="og:image:secure_url" content="https://meratim.github.io/assets/og-image-azul.png">
@@ -31,7 +31,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Maria Mercedes Atim | Desarrolladora Full Stack">
-  <meta name="twitter:description" content="Java, Spring Boot, PHP, Laravel, Vue 3 y React. Testing, arquitectura limpia y CI/CD en proyectos reales.">
+  <meta name="twitter:description" content="Java, Spring Boot y microservicios, PHP, Laravel, Vue 3 y React. Testing, arquitectura limpia y CI/CD en proyectos reales.">
   <meta name="twitter:image" content="https://meratim.github.io/assets/og-image-azul.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,7 +342,7 @@
           <p class="section__tag" data-i18n="sec.proj.tag">Portafolio</p>
           <h2 class="section__title" data-i18n="sec.proj.title">Proyectos destacados</h2>
           <p class="section__sub" data-i18n="sec.proj.sub">
-            Seis proyectos con arquitectura y tests, de producción a desarrollo activo. Tocá
+            Siete proyectos con arquitectura y tests, de producción a desarrollo activo. Tocá
             <strong>Ver detalle</strong> para el stack completo y las decisiones técnicas.
           </p>
         </div>
@@ -447,6 +447,42 @@
                 </button>
                 <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/MediConnect" target="_blank" rel="noopener">
                   <i class="fab fa-github"></i> <span data-i18n="t225">Código</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CapyPedidos -->
+          <article class="pcard reveal">
+            <div class="pcard__top pcard__top--d">
+              <span class="pcard__badge" data-i18n="cp01">Personal · Microservicios</span>
+              <i class="fas fa-boxes-stacked pcard__icon"></i>
+            </div>
+            <div class="pcard__body">
+              <h3>CapyPedidos</h3>
+              <p class="pcard__tagline">Java 21 · Spring Boot 4 · Spring Cloud · Kafka</p>
+              <p class="pcard__desc" data-i18n="cp02">
+                Tienda con pedidos armada como microservicios: gateway, Eureka, catálogo en MongoDB
+                y pedidos en PostgreSQL. El stock se reserva con una Saga sobre Kafka, con outbox y
+                consumidores idempotentes, y la consulta entre servicios resiste fallas con
+                Resilience4j.
+              </p>
+              <div class="chips">
+                <span class="chip">Spring Cloud</span>
+                <span class="chip">Apache Kafka</span>
+                <span class="chip">MongoDB</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">OpenFeign</span>
+                <span class="chip">Resilience4j</span>
+                <span class="chip">Testcontainers</span>
+                <span class="chip">Docker Compose</span>
+              </div>
+              <div class="pcard__actions">
+                <button class="btn btn--ghost btn--sm js-project" data-project="capypedidos">
+                  <i class="fas fa-circle-info"></i> <span data-i18n="t222">Ver detalle</span>
+                </button>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/CapyPedidos" target="_blank" rel="noopener">
+                  <i class="fab fa-github"></i> <span data-i18n="t224">Código</span>
                 </a>
               </div>
             </div>
@@ -776,6 +812,9 @@
               <span class="chip">Spring Boot 3</span>
               <span class="chip">Spring Security</span>
               <span class="chip">Spring Data JPA</span>
+              <span class="chip">Spring Cloud</span>
+              <span class="chip">Apache Kafka</span>
+              <span class="chip">Resilience4j</span>
               <span class="chip">PHP 8</span>
               <span class="chip">Laravel</span>
               <span class="chip">REST APIs</span>
@@ -873,6 +912,8 @@
             <div class="chips">
               <span class="chip" data-i18n="t218">Arquitectura hexagonal</span>
               <span class="chip">Clean Architecture</span>
+              <span class="chip" data-i18n="cp21">Microservicios</span>
+              <span class="chip">Saga · Outbox</span>
               <span class="chip">SOLID</span>
               <span class="chip">Controller / Service / Repository</span>
               <span class="chip">DTOs</span>
@@ -1337,6 +1378,59 @@
 
       <div class="pd__actions">
         <a class="btn btn--primary btn--sm" href="https://github.com/MerAtim/facturador-facil" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i> <span data-i18n="cm06">Ver repositorio</span>
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <template id="pd-capypedidos">
+    <div class="pd">
+      <div class="pd__head">
+        <span class="pd__kicker" data-i18n="cp03">Proyecto personal · backend · microservicios</span>
+        <h3>CapyPedidos</h3>
+        <p data-i18n="cp04">
+          Una tienda con pedidos armada como un sistema de microservicios, para resolver los
+          problemas que aparecen cuando cada servicio tiene su propia base de datos: cómo se
+          encuentran, qué pasa si uno se cae y cómo mantener el stock consistente sin una
+          transacción que abarque a todos.
+        </p>
+      </div>
+
+      <h4 data-i18n="t060">Funcionalidades</h4>
+      <ul>
+        <li data-i18n="cp05"><strong>Cinco servicios:</strong> API Gateway como única entrada, registro de servicios con Eureka, catálogo de productos en MongoDB, pedidos en PostgreSQL y un servicio de notificaciones que solo escucha eventos.</li>
+        <li data-i18n="cp06"><strong>Pedidos con precio del momento:</strong> pedidos consulta al catálogo en una sola llamada con OpenFeign, rechaza con 422 los productos inexistentes y con 409 la falta de stock, y guarda el precio de cada ítem.</li>
+        <li data-i18n="cp07"><strong>Reserva de stock con una Saga:</strong> el pedido nace pendiente; el catálogo reserva el stock de todo el pedido o de nada, y el pedido queda confirmado o rechazado con el motivo.</li>
+        <li data-i18n="cp08"><strong>Cancelación con compensación:</strong> al cancelar un pedido, el catálogo devuelve el stock que había reservado, y el cliente recibe un aviso de cómo terminó su pedido.</li>
+      </ul>
+
+      <h4 data-i18n="t041">Stack</h4>
+      <ul>
+        <li data-i18n="cp09"><strong>Backend:</strong> Java 21, Spring Boot 4.2, Spring Cloud 2026 (Gateway, Netflix Eureka, OpenFeign), Resilience4j, Spring for Apache Kafka, Spring Data MongoDB, Spring Data JPA y Flyway.</li>
+        <li data-i18n="cp10"><strong>Datos y mensajería:</strong> MongoDB 8 como replica set, para usar transacciones; PostgreSQL 18; Apache Kafka 4 en modo KRaft.</li>
+        <li data-i18n="cp11"><strong>Testing:</strong> 69 tests con JUnit 5 y Testcontainers contra MongoDB, PostgreSQL y Kafka reales, y WireMock para probar reintentos y circuit breaker.</li>
+        <li data-i18n="cp12"><strong>Infra:</strong> Docker Compose levanta los ocho contenedores con healthchecks entre servicios, imágenes multi-stage y usuario sin privilegios.</li>
+      </ul>
+
+      <h4 data-i18n="t062">Decisiones de arquitectura</h4>
+      <ul>
+        <li data-i18n="cp13"><strong>Una base de datos por servicio:</strong> nadie toca la base de otro; si pedidos necesita un precio, se lo pide al catálogo. Cada servicio separa dominio, aplicación, infraestructura y API, como en una arquitectura hexagonal.</li>
+        <li data-i18n="cp14"><strong>Saga coreografiada en lugar de transacción distribuida:</strong> cada servicio hace su parte en su propia transacción y avisa con un evento; los eventos de un pedido comparten partición, así se procesan en orden.</li>
+        <li data-i18n="cp15"><strong>Transactional Outbox:</strong> el evento se guarda en la misma transacción que el cambio y otro proceso lo publica en Kafka, con <code>FOR UPDATE SKIP LOCKED</code> para que varias instancias no se pisen.</li>
+        <li data-i18n="cp16"><strong>Consumidores idempotentes:</strong> la entrega es al menos una vez, así que un evento repetido no reserva dos veces ni avisa dos veces. Lo que falla se reintenta y, si no se recupera, va a un tópico de descartados.</li>
+        <li data-i18n="cp17"><strong>Resiliencia en la llamada síncrona:</strong> timeouts, reintentos con espera exponencial y circuit breaker; con el catálogo caído, pedidos responde 503 al instante en vez de colgarse.</li>
+      </ul>
+
+      <h4 data-i18n="t042">Lo más interesante que resolví</h4>
+      <ul>
+        <li data-i18n="cp18">Dos pedidos por el último producto: los dos pasan la consulta, pero el catálogo descuenta con un filtro <code>stock &gt;= cantidad</code> en la misma operación de MongoDB, así uno se confirma y el otro se rechaza sin que el stock quede negativo.</li>
+        <li data-i18n="cp19">Pedidos que quedaban pendientes en la prueba de punta a punta: Kafka creaba el tópico con una sola partición si un consumidor arrancaba antes que su dueño. Lo encontré mirando los offsets por partición y lo resolví desactivando la creación automática de tópicos.</li>
+        <li data-i18n="cp20">Un servicio recién levantado tardaba más de un minuto en ser visible por las cachés de Eureka y del balanceador; ajustarlas lo bajó a unos segundos.</li>
+      </ul>
+
+      <div class="pd__actions">
+        <a class="btn btn--primary btn--sm" href="https://github.com/MerAtim/CapyPedidos" target="_blank" rel="noopener">
           <i class="fab fa-github"></i> <span data-i18n="cm06">Ver repositorio</span>
         </a>
       </div>
