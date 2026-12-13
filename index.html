@@ -465,7 +465,7 @@
                 Tienda con pedidos armada como microservicios: gateway, Eureka, catálogo en MongoDB
                 y pedidos en PostgreSQL. El stock se reserva con una Saga sobre Kafka, con outbox y
                 consumidores idempotentes, y la consulta entre servicios resiste fallas con
-                Resilience4j.
+                Resilience4j. Cada pedido se sigue de punta a punta con trazas en Zipkin.
               </p>
               <div class="chips">
                 <span class="chip">Spring Cloud</span>
@@ -474,6 +474,7 @@
                 <span class="chip">PostgreSQL</span>
                 <span class="chip">OpenFeign</span>
                 <span class="chip">Resilience4j</span>
+                <span class="chip">Zipkin</span>
                 <span class="chip">Testcontainers</span>
                 <span class="chip">Docker Compose</span>
               </div>
@@ -897,6 +898,7 @@
               <span class="chip">Vercel</span>
               <span class="chip">Netlify</span>
               <span class="chip">Sentry</span>
+              <span class="chip">Zipkin</span>
               <span class="chip">Keycloak</span>
               <span class="chip">Postman</span>
               <span class="chip">Git &amp; GitHub</span>
@@ -1403,14 +1405,15 @@
         <li data-i18n="cp06"><strong>Pedidos con precio del momento:</strong> pedidos consulta al catálogo en una sola llamada con OpenFeign, rechaza con 422 los productos inexistentes y con 409 la falta de stock, y guarda el precio de cada ítem.</li>
         <li data-i18n="cp07"><strong>Reserva de stock con una Saga:</strong> el pedido nace pendiente; el catálogo reserva el stock de todo el pedido o de nada, y el pedido queda confirmado o rechazado con el motivo.</li>
         <li data-i18n="cp08"><strong>Cancelación con compensación:</strong> al cancelar un pedido, el catálogo devuelve el stock que había reservado, y el cliente recibe un aviso de cómo terminó su pedido.</li>
+        <li data-i18n="cp22"><strong>API documentada y observable:</strong> el gateway reúne en un Swagger UI la documentación OpenAPI de catálogo y pedidos, y cada pedido se ve en Zipkin como una sola traza, del gateway al aviso de notificaciones.</li>
       </ul>
 
       <h4 data-i18n="t041">Stack</h4>
       <ul>
-        <li data-i18n="cp09"><strong>Backend:</strong> Java 21, Spring Boot 4.2, Spring Cloud 2026 (Gateway, Netflix Eureka, OpenFeign), Resilience4j, Spring for Apache Kafka, Spring Data MongoDB, Spring Data JPA y Flyway.</li>
+        <li data-i18n="cp09"><strong>Backend:</strong> Java 21, Spring Boot 4.2, Spring Cloud 2026 (Gateway, Netflix Eureka, OpenFeign), Resilience4j, Spring for Apache Kafka, Spring Data MongoDB, Spring Data JPA, Flyway, Micrometer Tracing y springdoc-openapi.</li>
         <li data-i18n="cp10"><strong>Datos y mensajería:</strong> MongoDB 8 como replica set, para usar transacciones; PostgreSQL 18; Apache Kafka 4 en modo KRaft.</li>
-        <li data-i18n="cp11"><strong>Testing:</strong> 69 tests con JUnit 5 y Testcontainers contra MongoDB, PostgreSQL y Kafka reales, y WireMock para probar reintentos y circuit breaker.</li>
-        <li data-i18n="cp12"><strong>Infra:</strong> Docker Compose levanta los ocho contenedores con healthchecks entre servicios, imágenes multi-stage y usuario sin privilegios.</li>
+        <li data-i18n="cp11"><strong>Testing:</strong> 86 tests con JUnit 5 y Testcontainers contra MongoDB, PostgreSQL y Kafka reales, y WireMock para probar reintentos y circuit breaker. JaCoCo mide más del 90 % de cobertura de líneas y el build falla si baja del 85 %.</li>
+        <li data-i18n="cp12"><strong>Infra:</strong> Docker Compose levanta los nueve contenedores, Zipkin incluido, con healthchecks entre servicios, imágenes multi-stage y usuario sin privilegios. GitHub Actions compila y prueba cada servicio en paralelo en cada push.</li>
       </ul>
 
       <h4 data-i18n="t062">Decisiones de arquitectura</h4>
@@ -1427,6 +1430,7 @@
         <li data-i18n="cp18">Dos pedidos por el último producto: los dos pasan la consulta, pero el catálogo descuenta con un filtro <code>stock &gt;= cantidad</code> en la misma operación de MongoDB, así uno se confirma y el otro se rechaza sin que el stock quede negativo.</li>
         <li data-i18n="cp19">Pedidos que quedaban pendientes en la prueba de punta a punta: Kafka creaba el tópico con una sola partición si un consumidor arrancaba antes que su dueño. Lo encontré mirando los offsets por partición y lo resolví desactivando la creación automática de tópicos.</li>
         <li data-i18n="cp20">Un servicio recién levantado tardaba más de un minuto en ser visible por las cachés de Eureka y del balanceador; ajustarlas lo bajó a unos segundos.</li>
+        <li data-i18n="cp23">La traza de un pedido se cortaba en el outbox, porque el evento se publica después y desde otro hilo. Guardo el contexto de la traza junto con el evento y el relay publica como parte de esa traza: la saga entera, hasta el aviso al cliente, queda en una sola traza.</li>
       </ul>
 
       <div class="pd__actions">
