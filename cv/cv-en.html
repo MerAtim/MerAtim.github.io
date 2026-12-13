@@ -87,7 +87,7 @@ Programming (UTN). English at C1 level. Focused on backend and full stack roles.
 <h2>Technical Skills</h2>
 <div class="skills">
   <p><strong>Languages:</strong> Java, PHP, JavaScript, TypeScript, Python, SQL, HTML5, CSS3</p>
-  <p><strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Spring Cloud (Gateway, Eureka, OpenFeign), Resilience4j, Apache Kafka, Laravel, Eloquent ORM, FastAPI, SQLAlchemy, REST APIs, JWT, Keycloak SSO, Laravel Sanctum, Maven</p>
+  <p><strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Spring Cloud (Gateway, Eureka, OpenFeign), Resilience4j, Apache Kafka, Laravel, Eloquent ORM, FastAPI, SQLAlchemy, REST APIs, OpenAPI, JWT, Keycloak SSO, Laravel Sanctum, Maven, Micrometer Tracing, Zipkin</p>
   <p><strong>Frontend:</strong> Vue 3 (Composition API), React 18, Vite, Tailwind CSS, Vuetify, Vue Router, Axios</p>
   <p><strong>Databases:</strong> PostgreSQL, MySQL, MariaDB, MongoDB, Hibernate/JPA, Flyway, versioned migrations</p>
   <p><strong>Testing and quality:</strong> JUnit, Mockito, Testcontainers, PHPUnit, Vitest, React Testing Library, Playwright, mutation testing (Infection, Stryker), PHPStan, JaCoCo, manual testing and QA</p>
@@ -156,11 +156,11 @@ Programming (UTN). English at C1 level. Focused on backend and full stack roles.
 
 <div class="role">
   <h3>CapyPedidos &mdash; Online store with orders as microservices</h3>
-  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j &middot; github.com/MerAtim/CapyPedidos</p>
+  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
   <ul>
     <li>Five services with a Gateway, Eureka and a database per service (MongoDB, PostgreSQL); OpenFeign with retries and a circuit breaker.</li>
     <li>Choreographed Saga over Kafka with compensation, Transactional Outbox and idempotent consumers with a dead-letter topic.</li>
-    <li>69 tests with Testcontainers against real MongoDB, PostgreSQL and Kafka, plus WireMock to test resilience.</li>
+    <li>Zipkin tracing across Kafka and the outbox; 86 tests with Testcontainers, CI with GitHub Actions and JaCoCo.</li>
   </ul>
 </div>
 
