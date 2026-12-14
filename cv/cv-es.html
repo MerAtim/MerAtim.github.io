@@ -156,11 +156,11 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
 
 <div class="role">
   <h3>CapyPedidos &mdash; Tienda con pedidos en microservicios</h3>
-  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
+  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j, Keycloak, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
   <ul>
-    <li>Cinco servicios con Gateway, Eureka y una base por servicio (MongoDB, PostgreSQL); Feign con circuit breaker.</li>
+    <li>Cinco servicios con Gateway, Eureka y una base por servicio; Feign con circuit breaker y login con Keycloak (JWT).</li>
     <li>Saga coreografiada sobre Kafka con compensación, Transactional Outbox y consumidores idempotentes.</li>
-    <li>Trazas con Zipkin a través de Kafka y el outbox; 86 tests con Testcontainers, CI con GitHub Actions y JaCoCo.</li>
+    <li>Trazas con Zipkin a través de Kafka y el outbox; 104 tests con Testcontainers, CI con GitHub Actions y JaCoCo.</li>
   </ul>
 </div>
 

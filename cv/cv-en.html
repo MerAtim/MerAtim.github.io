@@ -156,11 +156,11 @@ Programming (UTN). English at C1 level. Focused on backend and full stack roles.
 
 <div class="role">
   <h3>CapyPedidos &mdash; Online store with orders as microservices</h3>
-  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
+  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j, Keycloak, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
   <ul>
-    <li>Five services with a Gateway, Eureka and a database per service (MongoDB, PostgreSQL); OpenFeign with retries and a circuit breaker.</li>
+    <li>Five services: Gateway, Eureka, a database per service, Feign with a circuit breaker and Keycloak login (JWT).</li>
     <li>Choreographed Saga over Kafka with compensation, Transactional Outbox and idempotent consumers with a dead-letter topic.</li>
-    <li>Zipkin tracing across Kafka and the outbox; 86 tests with Testcontainers, CI with GitHub Actions and JaCoCo.</li>
+    <li>Zipkin tracing across Kafka and the outbox; 104 tests with Testcontainers, CI with GitHub Actions and JaCoCo.</li>
   </ul>
 </div>
 
