@@ -88,7 +88,7 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
 <div class="skills">
   <p><strong>Lenguajes:</strong> Java, PHP, JavaScript, TypeScript, Python, SQL, HTML5, CSS3</p>
   <p><strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Spring Cloud (Gateway, Eureka, OpenFeign), Resilience4j, Apache Kafka, Laravel, Eloquent ORM, FastAPI, SQLAlchemy, REST APIs, OpenAPI, JWT, Keycloak SSO, Laravel Sanctum, Maven, Micrometer Tracing, Zipkin</p>
-  <p><strong>Frontend:</strong> Vue 3 (Composition API), React 18, Vite, Tailwind CSS, Vuetify, Vue Router, Axios</p>
+  <p><strong>Frontend:</strong> Vue 3 (Composition API), React 18, Angular (Material), Vite, Tailwind CSS, Vuetify, Vue Router, Axios</p>
   <p><strong>Bases de datos:</strong> PostgreSQL, MySQL, MariaDB, MongoDB, Hibernate/JPA, Flyway, migraciones versionadas</p>
   <p><strong>Testing y calidad:</strong> JUnit, Mockito, Testcontainers, PHPUnit, Vitest, React Testing Library, Playwright, mutation testing (Infection, Stryker), PHPStan, JaCoCo, testing manual y QA</p>
   <p><strong>DevOps y despliegue:</strong> Docker, Docker Compose, GitHub Actions (CI/CD), Render, Vercel, Git, GitHub, Postman, Sentry</p>
@@ -102,7 +102,7 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
   <p class="meta">Pasantía &middot; Agosto 2026 &ndash; Actualidad</p>
   <ul>
     <li>Desarrollo sobre una plataforma de e-learning en producción con Laravel y Vue 3, en arquitectura Controller / Service / Repository.</li>
-    <li>Detección y corrección de un bug de zona horaria en un componente compartido que afectaba a <strong>16 pantallas</strong> del panel de administración, con tests que fijan la zona horaria de forma explícita.</li>
+    <li>Corrección de un bug de zona horaria en un componente compartido que afectaba a <strong>16 pantallas</strong> del panel de administración, con tests que la fijan.</li>
     <li>Detección de un riesgo de pérdida de datos en un proceso de carga antes de que se ejecutara en producción, reportado con el análisis completo de causa y efecto.</li>
     <li>Revisión del alcance técnico de un desarrollo de dos semanas: contrasté los <strong>14 tickets</strong> contra el código existente y detecté inconsistencias antes de que el equipo empezara.</li>
     <li>Tests unitarios y de integración con PHPUnit sobre PostgreSQL y Vitest en frontend; mutation testing acotado a los archivos modificados.</li>
@@ -116,8 +116,7 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
   <ul>
     <li>Coordinación del equipo como Scrum Master: organización de reuniones, asignación de tareas y seguimiento de entregas.</li>
     <li>Acompañamiento a desarrolladores junior en su primera experiencia en un entorno profesional.</li>
-    <li>Testing manual y control de calidad previo a la publicación.</li>
-    <li>Gestión de la compra y vinculación del dominio hasta la puesta en producción del sitio (ferreteriasanfrancisco.com.ar), que hoy mantengo.</li>
+    <li>Testing manual previo a la publicación, compra del dominio y puesta en producción del sitio (ferreteriasanfrancisco.com.ar), que hoy mantengo.</li>
   </ul>
 </div>
 
@@ -156,11 +155,11 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
 
 <div class="role">
   <h3>CapyPedidos &mdash; Tienda con pedidos en microservicios</h3>
-  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Resilience4j, Keycloak, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
+  <p class="tech">Java 21, Spring Boot 4, Spring Cloud, Kafka, MongoDB, PostgreSQL, Keycloak, Zipkin &middot; github.com/MerAtim/CapyPedidos</p>
   <ul>
     <li>Cinco servicios con Gateway, Eureka y una base por servicio; Feign con circuit breaker y login con Keycloak (JWT).</li>
     <li>Saga coreografiada sobre Kafka con compensación, Transactional Outbox y consumidores idempotentes.</li>
-    <li>Trazas con Zipkin a través de Kafka y el outbox; 104 tests con Testcontainers, CI con GitHub Actions y JaCoCo.</li>
+    <li>Trazas con Zipkin a través de Kafka y el outbox; 104 tests con Testcontainers, CI con GitHub Actions y JaCoCo. Tienda web en Angular con Material Design, modo oscuro y registro con GitHub, Google o Microsoft.</li>
   </ul>
 </div>
 
@@ -168,7 +167,7 @@ Programación (UTN). Inglés C1. Orientada a posiciones de backend y desarrollo 
   <h3>Rinde &mdash; Finanzas personales para Argentina</h3>
   <p class="tech">Python, FastAPI, PostgreSQL, React 19, TypeScript, Cloudflare Workers &middot; rinde.meratim.workers.dev &middot; github.com/MerAtim/Rinde</p>
   <ul>
-    <li>Monolito modular con Clean Architecture, con la regla de dependencia verificada por import-linter (28 contratos) en cada cambio, y 36 decisiones registradas en ADR.</li>
+    <li>Monolito modular con Clean Architecture verificada por import-linter (28 contratos) y 36 decisiones en ADR.</li>
     <li>1230 tests en backend (98 % de cobertura), 377 en frontend con axe-core y 42 pruebas de punta a punta; en producción con respaldos diarios cifrados, CodeQL y modelo de amenazas STRIDE.</li>
   </ul>
 </div>
