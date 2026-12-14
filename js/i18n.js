@@ -68,6 +68,7 @@ window.I18N = { en: {
   "t006": "Mentored junior developers through their first experience in a professional working environment.",
   "t007": "<strong>Manual testing</strong> of the site and quality control before release.",
   "t008": "Handled the <strong>domain purchase and setup</strong> through to getting the site live.",
+  "fs01": "I now handle the <strong>maintenance of the live site</strong>.",
   "t009": "Full stack development of a platform for <strong>plant shutdown management</strong>: React with TypeScript on the client and FastAPI on the server, with Clean Architecture on both layers.",
   "t010": "I built use cases, domain entities, REST endpoints and the <strong>Keycloak SSO</strong> authentication integration.",
   "t011": "Development of applications for Universidad de La Punta.",
@@ -253,6 +254,7 @@ window.I18N = { en: {
   "t082": "<strong>Mentoring:</strong> I supported junior developers through their transition into a professional working environment.",
   "t083": "<strong>Manual testing</strong> and quality control of the site before publishing it.",
   "t084": "<strong>Going live:</strong> domain purchase, setup and publication of the site.",
+  "fs02": "<strong>Maintenance:</strong> I now keep the live site running.",
   "t085": "I include it because it shows something the code does not: coordinating a team, holding a delivery together and handling the last stretch from repository to a working site.",
 
   /* --- Títulos de experiencia y proyectos --- */
@@ -335,7 +337,7 @@ window.I18N = { en: {
 
   /* --- Fechas --- */
   "t113": "Aug 2026 — Present",
-  "t114": "Sep 2025 — Jul 2026",
+  "t114": "Sep 2025 — Present",
   "t115": "Nov 2025 — Jan 2026",
   "t116": "Nov 2022 — Sep 2024",
   "t117": "Graduated · July 2026",
@@ -367,7 +369,7 @@ window.I18N = { en: {
   "t139": "Platform for a programming academy: coding exercises graded automatically against tests, interactive quizzes, gamification with points and streaks, course sales and an email engine that segments students by activity.",
   "t140": "Personal food diary with Capi the capybara as its mascot. Bilingual, with two-step verification, Google and Microsoft login, PDF export, an offline PWA and an Android APK.",
   "t141": "Appointment and medical record management with Administrator, Doctor and Patient roles. Hexagonal architecture, medical records encrypted with AES-256-GCM and over 260 tests. It has been through three security and architecture audits.",
-  "t142": "The company's institutional website, published on its own domain. I led the team as Scrum Master, ran the manual testing and handled the domain purchase and setup through to going live.",
+  "t142": "The company's institutional website, published on its own domain. I led the team as Scrum Master, ran the manual testing and handled the domain purchase and setup through to going live. I now handle its maintenance.",
   "t143": "Desktop academic management system: enrolments, tracking and reports.",
   "t144": "Responsive Argentine tourism site, with frontend and backend connected to MySQL.",
   "t145": "E-commerce with a cart, product management and payments integrated with Mercado Pago.",
@@ -402,6 +404,7 @@ window.I18N = { en: {
   "t212": "Scrum",
   "t213": "Scrum",
   "t216": "Deploy &amp; domain",
+  "fs03": "Maintenance",
   "t217": "Domain &amp; deploy",
   "t218": "Hexagonal architecture",
   "t219": "Mutation testing",
