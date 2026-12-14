@@ -465,7 +465,7 @@
                 Tienda con pedidos armada como microservicios: gateway, Eureka, catálogo en MongoDB
                 y pedidos en PostgreSQL. El stock se reserva con una Saga sobre Kafka, con outbox y
                 consumidores idempotentes, y la consulta entre servicios resiste fallas con
-                Resilience4j. Cada pedido se sigue de punta a punta con trazas en Zipkin.
+                Resilience4j. Login con Keycloak y JWT, y cada pedido se sigue de punta a punta con trazas en Zipkin.
               </p>
               <div class="chips">
                 <span class="chip">Spring Cloud</span>
@@ -474,6 +474,7 @@
                 <span class="chip">PostgreSQL</span>
                 <span class="chip">OpenFeign</span>
                 <span class="chip">Resilience4j</span>
+                <span class="chip">Keycloak</span>
                 <span class="chip">Zipkin</span>
                 <span class="chip">Testcontainers</span>
                 <span class="chip">Docker Compose</span>
@@ -1405,15 +1406,16 @@
         <li data-i18n="cp06"><strong>Pedidos con precio del momento:</strong> pedidos consulta al catálogo en una sola llamada con OpenFeign, rechaza con 422 los productos inexistentes y con 409 la falta de stock, y guarda el precio de cada ítem.</li>
         <li data-i18n="cp07"><strong>Reserva de stock con una Saga:</strong> el pedido nace pendiente; el catálogo reserva el stock de todo el pedido o de nada, y el pedido queda confirmado o rechazado con el motivo.</li>
         <li data-i18n="cp08"><strong>Cancelación con compensación:</strong> al cancelar un pedido, el catálogo devuelve el stock que había reservado, y el cliente recibe un aviso de cómo terminó su pedido.</li>
+        <li data-i18n="cp24"><strong>Login y permisos:</strong> los usuarios inician sesión en Keycloak; cualquiera ve el catálogo, solo un administrador lo modifica, y cada cliente ve y cancela únicamente sus propios pedidos.</li>
         <li data-i18n="cp22"><strong>API documentada y observable:</strong> el gateway reúne en un Swagger UI la documentación OpenAPI de catálogo y pedidos, y cada pedido se ve en Zipkin como una sola traza, del gateway al aviso de notificaciones.</li>
       </ul>
 
       <h4 data-i18n="t041">Stack</h4>
       <ul>
-        <li data-i18n="cp09"><strong>Backend:</strong> Java 21, Spring Boot 4.2, Spring Cloud 2026 (Gateway, Netflix Eureka, OpenFeign), Resilience4j, Spring for Apache Kafka, Spring Data MongoDB, Spring Data JPA, Flyway, Micrometer Tracing y springdoc-openapi.</li>
+        <li data-i18n="cp09"><strong>Backend:</strong> Java 21, Spring Boot 4.2, Spring Cloud 2026 (Gateway, Netflix Eureka, OpenFeign), Resilience4j, Spring for Apache Kafka, Spring Data MongoDB, Spring Data JPA, Flyway, Spring Security como OAuth2 Resource Server, Micrometer Tracing y springdoc-openapi.</li>
         <li data-i18n="cp10"><strong>Datos y mensajería:</strong> MongoDB 8 como replica set, para usar transacciones; PostgreSQL 18; Apache Kafka 4 en modo KRaft.</li>
-        <li data-i18n="cp11"><strong>Testing:</strong> 86 tests con JUnit 5 y Testcontainers contra MongoDB, PostgreSQL y Kafka reales, y WireMock para probar reintentos y circuit breaker. JaCoCo mide más del 90 % de cobertura de líneas y el build falla si baja del 85 %.</li>
-        <li data-i18n="cp12"><strong>Infra:</strong> Docker Compose levanta los nueve contenedores, Zipkin incluido, con healthchecks entre servicios, imágenes multi-stage y usuario sin privilegios. GitHub Actions compila y prueba cada servicio en paralelo en cada push.</li>
+        <li data-i18n="cp11"><strong>Testing:</strong> 104 tests con JUnit 5 y Testcontainers contra MongoDB, PostgreSQL y Kafka reales, y WireMock para probar reintentos y circuit breaker. La seguridad se prueba con tokens firmados, falsificados y vencidos. JaCoCo mide más del 90 % de cobertura de líneas y el build falla si baja del 85 %.</li>
+        <li data-i18n="cp12"><strong>Infra:</strong> Docker Compose levanta los diez contenedores, Keycloak y Zipkin incluidos, con healthchecks entre servicios, imágenes multi-stage y usuario sin privilegios. GitHub Actions compila y prueba cada servicio en paralelo en cada push.</li>
       </ul>
 
       <h4 data-i18n="t062">Decisiones de arquitectura</h4>
@@ -1422,6 +1424,7 @@
         <li data-i18n="cp14"><strong>Saga coreografiada en lugar de transacción distribuida:</strong> cada servicio hace su parte en su propia transacción y avisa con un evento; los eventos de un pedido comparten partición, así se procesan en orden.</li>
         <li data-i18n="cp15"><strong>Transactional Outbox:</strong> el evento se guarda en la misma transacción que el cambio y otro proceso lo publica en Kafka, con <code>FOR UPDATE SKIP LOCKED</code> para que varias instancias no se pisen.</li>
         <li data-i18n="cp16"><strong>Consumidores idempotentes:</strong> la entrega es al menos una vez, así que un evento repetido no reserva dos veces ni avisa dos veces. Lo que falla se reintenta y, si no se recupera, va a un tópico de descartados.</li>
+        <li data-i18n="cp25"><strong>Seguridad en dos capas:</strong> el gateway valida el JWT antes de rutear y cada servicio lo vuelve a validar, por si alguien llega sin pasar por la entrada. Si un cliente pide el pedido de otro recibe 404 y no 403, para no confirmar que existe.</li>
         <li data-i18n="cp17"><strong>Resiliencia en la llamada síncrona:</strong> timeouts, reintentos con espera exponencial y circuit breaker; con el catálogo caído, pedidos responde 503 al instante en vez de colgarse.</li>
       </ul>
 
@@ -1430,6 +1433,7 @@
         <li data-i18n="cp18">Dos pedidos por el último producto: los dos pasan la consulta, pero el catálogo descuenta con un filtro <code>stock &gt;= cantidad</code> en la misma operación de MongoDB, así uno se confirma y el otro se rechaza sin que el stock quede negativo.</li>
         <li data-i18n="cp19">Pedidos que quedaban pendientes en la prueba de punta a punta: Kafka creaba el tópico con una sola partición si un consumidor arrancaba antes que su dueño. Lo encontré mirando los offsets por partición y lo resolví desactivando la creación automática de tópicos.</li>
         <li data-i18n="cp20">Un servicio recién levantado tardaba más de un minuto en ser visible por las cachés de Eureka y del balanceador; ajustarlas lo bajó a unos segundos.</li>
+        <li data-i18n="cp26">Al reiniciar Keycloak con otra IP, el gateway rechazaba todos los tokens: el resolvedor DNS de Netty guardaba la dirección vieja por 10 minutos. Hice que el gateway pida las claves de Keycloak con el resolvedor de Java y lo comprobé cambiándole la IP en vivo.</li>
         <li data-i18n="cp23">La traza de un pedido se cortaba en el outbox, porque el evento se publica después y desde otro hilo. Guardo el contexto de la traza junto con el evento y el relay publica como parte de esa traza: la saga entera, hasta el aviso al cliente, queda en una sola traza.</li>
       </ul>
 
