@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Maria Mercedes Atim - CV Backend Python e IA</title>
+<style>
+  /* CV optimizado para ATS: una sola columna, sin tablas, sin imagenes,
+     sin cajas de texto, encabezados estandar y texto seleccionable. */
+  @page { size: A4; margin: 13mm 14mm; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    color: #000;
+    background: #fff;
+  }
+
+  h1 {
+    font-size: 17pt;
+    letter-spacing: 0.4pt;
+    margin-bottom: 2pt;
+  }
+
+  .headline {
+    font-size: 10.2pt;
+    font-weight: bold;
+    margin-bottom: 4pt;
+  }
+
+  .contact { font-size: 9pt; margin-bottom: 2pt; }
+  .contact a { color: #000; text-decoration: none; }
+
+  h2 {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    border-bottom: 1pt solid #000;
+    padding-bottom: 2pt;
+    margin: 11pt 0 6pt;
+  }
+
+  h3 { font-size: 9.9pt; margin-bottom: 1pt; }
+
+  .meta {
+    font-size: 8.9pt;
+    font-style: italic;
+    margin-bottom: 3pt;
+  }
+
+  .role { margin-bottom: 8pt; }
+  .role:last-child { margin-bottom: 0; }
+
+  ul { margin: 0 0 0 14pt; }
+  li { margin-bottom: 2pt; }
+
+  p { margin-bottom: 4pt; }
+
+  .skills p { margin-bottom: 2.5pt; }
+  .skills strong { display: inline; }
+
+  .tech { font-size: 8.9pt; margin-bottom: 2pt; }
+
+  /* Evita que un bloque se corte entre paginas */
+  .role, .skills p { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+</style>
+</head>
+<body>
+
+<h1>MARIA MERCEDES ATIM</h1>
+<p class="headline">Desarrolladora Backend Python &mdash; Python &middot; FastAPI &middot; APIs REST &middot; SQL &middot; Desarrollo asistido por IA</p>
+<p class="contact">General San Martín, Buenos Aires, Argentina &middot; mariamercedesatim@gmail.com &middot; +54 9 11 3150-9571</p>
+<p class="contact">linkedin.com/in/mariamercedesatim-dev &middot; github.com/MerAtim &middot; meratim.github.io</p>
+
+<h2>Perfil profesional</h2>
+<p>
+Técnica Universitaria en Programación (UTN) orientada al desarrollo backend con Python y a la
+automatización con inteligencia artificial. Desarrollé Rinde, una API en Python con FastAPI que está
+en producción, integra APIs REST externas y tiene más de 1400 tests automatizados. Uso a diario
+asistentes de código y agentes de IA (Claude Code): les delego tareas acotadas y valido todo lo que
+generan con tests, revisión de cada cambio y controles automáticos antes de integrarlo. Experiencia en
+equipos reales con revisión de código, soporte sobre una plataforma en producción y relevamiento de
+necesidades con usuarios. Abierta al feedback, con autonomía y buena comunicación. Inglés C1.
+</p>
+
+<h2>Habilidades técnicas</h2>
+<div class="skills">
+  <p><strong>Python y backend:</strong> Python, FastAPI, Pydantic, SQLAlchemy, Alembic, httpx, APIs REST, integraciones con APIs externas, OpenAPI, scripts de automatización, Java, Spring Boot, PHP, Laravel</p>
+  <p><strong>Inteligencia artificial:</strong> asistentes de código y agentes de IA (Claude Code), desarrollo asistido por IA, validación y corrección de código generado por IA, prompts, skills reutilizables</p>
+  <p><strong>Bases de datos:</strong> SQL, PostgreSQL, MySQL, MariaDB, migraciones versionadas</p>
+  <p><strong>Pruebas y calidad:</strong> pytest, pruebas de regresión, datos de prueba, Hypothesis, fuzzing con Atheris, Playwright, JUnit, Mockito, PHPUnit, Ruff, mypy, code review, testing manual y QA</p>
+  <p><strong>Cloud y DevOps:</strong> Git, GitHub, GitHub Actions (CI/CD), Docker, Docker Compose, OpenTelemetry, Grafana Cloud, Render, Neon, Cloudflare Workers, Vercel, Postman</p>
+  <p><strong>Documentación y metodologías:</strong> runbooks, documentación técnica, registros de decisiones de arquitectura (ADR), Clean Architecture, Scrum, Jira</p>
+</div>
+
+<h2>Proyectos</h2>
+
+<div class="role">
+  <h3>Rinde &mdash; API de finanzas personales en Python (proyecto personal en producción)</h3>
+  <p class="tech">Python 3.15, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, PostgreSQL, pytest, Docker, GitHub Actions &middot; rinde.meratim.workers.dev &middot; github.com/MerAtim/Rinde</p>
+  <ul>
+    <li>Backend en Python con FastAPI y Clean Architecture: monolito modular con 28 contratos de dependencia verificados automáticamente en cada cambio.</li>
+    <li>Integración por API REST con fuentes públicas de cotizaciones del dólar y del IPC del INDEC: si una fuente no responde contesta la siguiente, y los datos se guardan la primera vez que se piden.</li>
+    <li>Automatización de procesos: importación de movimientos desde CSV y desde resúmenes PDF bancarios, con validación contra los totales, y registro automático de cuotas y movimientos recurrentes sin duplicados.</li>
+    <li><strong>1438 tests</strong> en el backend (cobertura del 98 %) que corren como pruebas de regresión en cada cambio, más 155 pruebas de extremo a extremo, fuzzing de la importación y una prueba de rendimiento con 50.000 movimientos (p95 de 180 ms).</li>
+    <li>Datos de prueba: cuenta demo que se genera por los mismos casos de uso que los datos reales y se borra sola a las dos horas.</li>
+    <li>Despliegue continuo en la nube (Render, Neon y Cloudflare Workers) con la imagen firmada, trazas con OpenTelemetry y alertas en Grafana Cloud, auditoría diaria de dependencias y 49 documentos de decisiones técnicas. Versión 1.0.0 publicada.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3>Desarrollo asistido por IA en mis proyectos</h3>
+  <p class="tech">Claude Code, agentes de IA, skills reutilizables</p>
+  <ul>
+    <li>Delego a asistentes y agentes de código tareas acotadas (implementación, tests, documentación, revisión de seguridad) y conservo el diseño y la decisión final.</li>
+    <li>Valido lo que genera la IA antes de integrarlo: tests automatizados, linters, chequeo de tipos, CI obligatoria y lectura de cada diff.</li>
+    <li>Corrijo errores y alucinaciones de la herramienta: dependencias o APIs que no existen, supuestos falsos sobre el código y cambios fuera de alcance.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3>Facturador Fácil &mdash; Facturación electrónica de ARCA desde el celular (en producción)</h3>
+  <p class="tech">TypeScript, React Native, Expo, Kotlin, SQLite cifrada, Vitest, Maestro &middot; github.com/MerAtim/facturador-facil</p>
+  <ul>
+    <li>Integración directa con los web services de ARCA, sin servidor intermedio: cada pedido se firma con una clave privada que se genera en el teléfono y nunca sale del Keystore. Emite comprobantes reales y se distribuye como APK de Android.</li>
+    <li>Dominio fiscal aislado con Clean Architecture, importes en centavos, modelo de amenazas, decisiones registradas en ADR y pruebas de punta a punta contra un ARCA simulado en la CI.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3>MedConnect &mdash; API REST de turnos médicos en Java</h3>
+  <p class="tech">Java, Spring Boot, PostgreSQL, JUnit 5, Mockito, Testcontainers &middot; github.com/MerAtim/MediConnect</p>
+  <ul>
+    <li>API versionada con autenticación JWT, más de 260 tests y CI con GitHub Actions en cada pull request.</li>
+  </ul>
+</div>
+
+<h2>Experiencia profesional</h2>
+
+<div class="role">
+  <h3>Desarrolladora Full Stack &mdash; Academia MC</h3>
+  <p class="meta">Pasantía &middot; Agosto 2026 &ndash; Actualidad</p>
+  <ul>
+    <li>Desarrollo y soporte sobre una plataforma de e-learning en producción (Laravel y Vue 3), con revisión de código de un referente técnico en cada pull request.</li>
+    <li>Análisis y corrección de un bug de zona horaria en un componente compartido que afectaba a <strong>16 pantallas</strong>, cubierto con tests de regresión.</li>
+    <li>Detección de un riesgo de pérdida de datos en un proceso de carga antes de que llegara a producción, reportado con el análisis completo de causa y efecto.</li>
+    <li>Relevamiento técnico de un desarrollo de dos semanas: contrasté los <strong>14 tickets</strong> contra el código existente y detecté inconsistencias antes de que el equipo empezara.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3>Desarrolladora Full Stack &mdash; Plataforma de gestión de paradas de planta</h3>
+  <p class="meta">Proyecto académico, sector oil &amp; gas &middot; Trabajo Final Integrador (UTN) &middot; Noviembre 2025 &ndash; Enero 2026</p>
+  <ul>
+    <li>Backend en <strong>Python con FastAPI</strong> y Clean Architecture: casos de uso, entidades de dominio, endpoints REST e integración de autenticación SSO con Keycloak; frontend en React con TypeScript.</li>
+    <li><strong>131 commits</strong>, la mayor contribución individual de un equipo de cinco personas, con revisión por pull request.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3>Scrum Master y QA &mdash; Ferretería San Francisco</h3>
+  <p class="meta">Sitio web corporativo &middot; Septiembre 2025 &ndash; Actualidad</p>
+  <ul>
+    <li>Relevamiento de necesidades con el negocio, coordinación del equipo como Scrum Master y acompañamiento a desarrolladores junior.</li>
+    <li>Testing manual y control de calidad previo a cada publicación, hasta la puesta en producción del sitio, que hoy mantengo.</li>
+  </ul>
+</div>
+
+<h2>Educación</h2>
+
+<div class="role">
+  <h3>Técnica Universitaria en Programación</h3>
+  <p class="meta">Universidad Tecnológica Nacional (UTN), Facultad Regional San Rafael &middot; Graduada en julio de 2026 &middot; Título en trámite</p>
+</div>
+
+<div class="role">
+  <h3>Cursos complementarios</h3>
+  <p class="meta">Herramientas emergentes de IA generativa, Desafío Latam, 2026 &middot; Desarrollo Full Stack, Codo a Codo, 2023 &ndash; 2024 &middot; Quality Assurance Manual, básico y avanzado, 2023</p>
+</div>
+
+<h2>Idiomas</h2>
+<p><strong>Español:</strong> nativo. <strong>Inglés:</strong> C1 (MCER), English Discoveries Advanced (Edusoft, ETS) y English for Developers &amp; IT Professionals (Desafío Latam).</p>
+
+</body>
+</html>
