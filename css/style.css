@@ -1205,6 +1205,16 @@ body { counter-reset: seccion; }
   gap: 1.2rem;
 }
 
+/* El botón "volver arriba" es fijo y en pantallas de hasta ~1480px (menú
+   lateral de 232px + contenido de 1140px) cae sobre los íconos del footer:
+   se les reserva su lugar (44px + 1.5rem de margen + aire). */
+@media (max-width: 1480px) {
+  .footer .footer__inner { padding-right: calc(1.5rem + 44px + 1.5rem); }
+}
+@media (max-width: 480px) {
+  .footer .footer__inner { padding-right: calc(1rem + 44px + 1.15rem); }
+}
+
 .footer p { font-size: 0.85rem; color: var(--text-dim); }
 .footer .fa-heart { color: var(--accent); }
 
