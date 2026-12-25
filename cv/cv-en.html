@@ -88,7 +88,7 @@ Programming (UTN). English at C1 level.
 <div class="skills">
   <p><strong>Languages:</strong> Java, PHP, JavaScript, TypeScript, Python, SQL, HTML5, CSS3</p>
   <p><strong>Backend:</strong> Spring Boot, Spring Security, Spring Data JPA, Spring Cloud (Gateway, Eureka, OpenFeign), Resilience4j, Apache Kafka, Laravel, Eloquent ORM, FastAPI, SQLAlchemy, REST APIs, OpenAPI, JWT, Keycloak SSO, Laravel Sanctum, Maven, Micrometer Tracing, Zipkin</p>
-  <p><strong>Frontend:</strong> Vue 3 (Composition API), React 18, Angular (Material), Vite, Tailwind CSS, Vuetify</p>
+  <p><strong>Frontend and mobile:</strong> Vue 3 (Composition API), React 18, React Native, Expo, Angular (Material), Vite, Tailwind CSS, Vuetify</p>
   <p><strong>Databases:</strong> PostgreSQL, MySQL, MariaDB, MongoDB, Hibernate/JPA, Flyway</p>
   <p><strong>Testing and quality:</strong> JUnit, Mockito, Testcontainers, PHPUnit, Vitest, React Testing Library, Playwright, mutation testing (Infection, Stryker), PHPStan, JaCoCo, manual testing and QA</p>
   <p><strong>DevOps and deployment:</strong> Docker, Docker Compose, GitHub Actions (CI/CD), Render, Vercel, Git, GitHub, Postman, Sentry</p>
@@ -171,11 +171,11 @@ Programming (UTN). English at C1 level.
 </div>
 
 <div class="role">
-  <h3>CapyMeal &mdash; Personal food diary (PWA)</h3>
-  <p class="tech">Vue 3, Laravel 12, PostgreSQL, Docker, GitHub Actions &middot; capy-meal.vercel.app &middot; github.com/CapyMeal/CapyMeal</p>
+  <h3>Facturador Fácil &mdash; Argentine electronic invoicing (ARCA) from the phone</h3>
+  <p class="tech">React Native, Expo, TypeScript, Kotlin, encrypted SQLite, Vitest, Maestro &middot; github.com/MerAtim/facturador-facil</p>
   <ul>
-    <li>httpOnly cross-origin cookie, OAuth2 login with Google and Microsoft, and two-factor authentication (2FA, TOTP).</li>
-    <li>Enforced CSP, rate limiting and leaked-password rejection; offline PWA, Android APK and CI/CD with tests per PR.</li>
+    <li>In production: issues real invoices through ARCA's web services with no backend in between, distributed as an Android APK.</li>
+    <li>Private key generated on the phone and kept in the Android Keystore, written threat model, money in cents and end-to-end tests with Maestro against a simulated ARCA in CI.</li>
   </ul>
 </div>
 
