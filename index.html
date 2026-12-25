@@ -508,7 +508,7 @@
               <p class="pcard__desc" data-i18n="rd02">
                 Finanzas personales para Argentina que responde una pregunta: ¿me rinde el sueldo?
                 Pesos, dólares y Bitcoin, cuotas, presupuestos y ajuste por inflación. Clean
-                Architecture, más de 1600 tests y una demo pública sin registrarse.
+                Architecture, más de 2000 tests y una demo pública sin registrarse.
               </p>
               <div class="chips">
                 <span class="chip">FastAPI</span>
@@ -560,6 +560,9 @@
                 <button class="btn btn--ghost btn--sm js-project" data-project="facturador">
                   <i class="fas fa-circle-info"></i> <span data-i18n="t220">Ver detalle</span>
                 </button>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/facturador-facil/releases/latest/download/facturador-facil.apk" rel="noopener">
+                  <i class="fab fa-android"></i> <span data-i18n="ff31">Descargar APK</span>
+                </a>
                 <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/facturador-facil" target="_blank" rel="noopener">
                   <i class="fab fa-github"></i> <span data-i18n="t224">Código</span>
                 </a>
@@ -1385,10 +1388,13 @@
         <li data-i18n="ff27">Probar el flujo completo sin depender de ARCA: las pruebas corren contra un servicio simulado, y la CI comprueba en cada PR que ese simulador no llegue al build publicado, donde daría autorizaciones falsas.</li>
       </ul>
 
-      <p class="pd__note" data-i18n="ff28"><strong>Estado:</strong> en producción. Emite comprobantes reales contra ARCA y se distribuye como APK de Android; todavía no está en las tiendas.</p>
+      <p class="pd__note" data-i18n="ff28"><strong>Estado:</strong> en producción. Emite comprobantes reales contra ARCA y se distribuye como APK de Android, publicado en GitHub con su huella SHA-256; todavía no está en las tiendas.</p>
 
       <div class="pd__actions">
-        <a class="btn btn--primary btn--sm" href="https://github.com/MerAtim/facturador-facil" target="_blank" rel="noopener">
+        <a class="btn btn--primary btn--sm" href="https://github.com/MerAtim/facturador-facil/releases/latest/download/facturador-facil.apk" rel="noopener">
+          <i class="fab fa-android"></i> <span data-i18n="ff31">Descargar APK</span>
+        </a>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/MerAtim/facturador-facil" target="_blank" rel="noopener">
           <i class="fab fa-github"></i> <span data-i18n="cm06">Ver repositorio</span>
         </a>
       </div>
@@ -1460,7 +1466,7 @@
   <template id="pd-rinde">
     <div class="pd">
       <div class="pd__head">
-        <span class="pd__kicker" data-i18n="rd04">Proyecto personal · app web · online</span>
+        <span class="pd__kicker" data-i18n="rd04">Proyecto personal · app web · online · v1.0</span>
         <h3>Rinde</h3>
         <p data-i18n="rd05">
           Aplicación web de finanzas personales para Argentina y LatAm. Responde una pregunta
@@ -1492,7 +1498,9 @@
         <li data-i18n="rd15"><strong>Backend:</strong> Python 3.15, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2 y PostgreSQL 18.</li>
         <li data-i18n="rd16"><strong>Frontend:</strong> React 19, TypeScript, Vite, TanStack Query, React Aria y Chart.js, en español e inglés, con modo oscuro y claro.</li>
         <li data-i18n="rd17"><strong>Infra:</strong> Docker Compose y GitHub Actions; en producción, Cloudflare Workers, Render y Neon, con despliegue automático al integrar en <code>main</code>.</li>
-        <li data-i18n="rd18"><strong>Calidad:</strong> 1230 tests en backend con 98 % de cobertura, 377 en frontend con axe-core y 42 pruebas de punta a punta con Playwright.</li>
+        <li data-i18n="rd18"><strong>Calidad:</strong> 1438 tests en backend con 98 % de cobertura, 453 en frontend con axe-core, 155 pruebas de punta a punta con Playwright y fuzzing con Atheris sobre los lectores de la importación.</li>
+        <li data-i18n="rd26"><strong>Observabilidad:</strong> trazas con OpenTelemetry y alertas en Grafana Cloud. Solo sale lo que está en una lista blanca: nunca un dato cargado ni la IP.</li>
+        <li data-i18n="rd27"><strong>Cadena de suministro:</strong> imagen firmada con Sigstore y su SBOM, insignias de OpenSSF Scorecard y Best Practices, y versiones numeradas con release-please desde la v1.0.0.</li>
       </ul>
 
       <h4 data-i18n="t062">Decisiones de arquitectura</h4>
@@ -1500,7 +1508,7 @@
         <li data-i18n="rd19"><strong>Monolito modular con Clean Architecture:</strong> cada módulo tiene dominio, aplicación, infraestructura y API, y import-linter verifica la regla de dependencia con 28 contratos en cada cambio.</li>
         <li data-i18n="rd20"><strong>El dinero nunca es <code>float</code>:</strong> <code>Decimal</code> en Python, <code>NUMERIC</code> en PostgreSQL y strings en JSON. Las conversiones se calculan al consultar y dicen qué cotización usaron.</li>
         <li data-i18n="rd21"><strong>Patrones donde resuelven algo concreto:</strong> Chain of Responsibility para las fuentes de cotizaciones, Strategy para los formatos de importación y Specification para las reglas de categoría.</li>
-        <li data-i18n="rd22"><strong>36 decisiones registradas en ADR</strong>, con alternativas y costos, y un modelo de amenazas STRIDE.</li>
+        <li data-i18n="rd22"><strong>49 decisiones registradas en ADR</strong>, con alternativas y costos, y un modelo de amenazas STRIDE.</li>
       </ul>
 
       <h4 data-i18n="t042">Lo más interesante que resolví</h4>

@@ -192,9 +192,9 @@ window.I18N = { en: {
 
   /* --- Rinde --- */
   "rd01": "Personal · online",
-  "rd02": "Personal finance for Argentina that answers one question: does my salary stretch far enough? Pesos, dollars and Bitcoin, instalments, budgets and inflation adjustment. Clean Architecture, over 1,600 tests and a public demo with no sign-up.",
+  "rd02": "Personal finance for Argentina that answers one question: does my salary stretch far enough? Pesos, dollars and Bitcoin, instalments, budgets and inflation adjustment. Clean Architecture, over 2,000 tests and a public demo with no sign-up.",
   "rd03": "Try the demo",
-  "rd04": "Personal project · web app · online",
+  "rd04": "Personal project · web app · online · v1.0",
   "rd05": "A personal finance web app for Argentina and Latin America. It answers one concrete question: does my salary stretch far enough? It is built for the Argentine economy: several dollar exchange rates, inflation, instalment purchases and digital wallets.",
   "rd06": "Rinde dashboard with today's net worth, its evolution over six months and each month's income and expenses",
   "rd07": "The dashboard of a demo account, with made-up data.",
@@ -208,14 +208,16 @@ window.I18N = { en: {
   "rd15": "<strong>Backend:</strong> Python 3.15, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2 and PostgreSQL 18.",
   "rd16": "<strong>Frontend:</strong> React 19, TypeScript, Vite, TanStack Query, React Aria and Chart.js, in Spanish and English, with dark and light mode.",
   "rd17": "<strong>Infra:</strong> Docker Compose and GitHub Actions; in production, Cloudflare Workers, Render and Neon, deployed automatically on merge to <code>main</code>.",
-  "rd18": "<strong>Quality:</strong> 1,230 backend tests with 98% coverage, 377 frontend tests with axe-core and 42 end-to-end tests with Playwright.",
+  "rd18": "<strong>Quality:</strong> 1,438 backend tests with 98% coverage, 453 frontend tests with axe-core, 155 end-to-end tests with Playwright and fuzzing with Atheris on the import parsers.",
   "rd19": "<strong>Modular monolith with Clean Architecture:</strong> each module has domain, application, infrastructure and API layers, and import-linter enforces the dependency rule with 28 contracts on every change.",
   "rd20": "<strong>Money is never a <code>float</code>:</strong> <code>Decimal</code> in Python, <code>NUMERIC</code> in PostgreSQL and strings in JSON. Conversions are calculated at query time and report which rate they used.",
   "rd21": "<strong>Patterns where they solve something concrete:</strong> Chain of Responsibility for exchange rate sources, Strategy for import formats and Specification for category rules.",
-  "rd22": "<strong>36 decisions recorded in ADRs</strong>, with alternatives and trade-offs, plus a STRIDE threat model.",
+  "rd22": "<strong>49 decisions recorded in ADRs</strong>, with alternatives and trade-offs, plus a STRIDE threat model.",
   "rd23": "Reading the bank's PDF statement without opening an attack surface: it is parsed in an isolated process with memory, CPU and time limits, and nothing is imported unless the lines add up to the statement's totals.",
   "rd24": "Running production on free plans: daily encrypted backups that are test-restored before being stored, and an API that only serves requests coming through the Cloudflare Worker.",
   "rd25": "A demo with no sign-up: every visit gets its own account with three months of data, loaded through the same use cases as any real data, which deletes itself after two hours.",
+  "rd26": "<strong>Observability:</strong> OpenTelemetry traces and alerts in Grafana Cloud. Only allow-listed fields leave the app: never user data or IP addresses.",
+  "rd27": "<strong>Supply chain:</strong> container image signed with Sigstore along with its SBOM, OpenSSF Scorecard and Best Practices badges, and versions numbered with release-please since v1.0.0.",
 
   /* --- Facturador Fácil --- */
   "ff01": "Personal · In production",
@@ -245,9 +247,10 @@ window.I18N = { en: {
   "ff25": "<strong>Written threat model</strong> and decisions recorded in ADRs. For example, the app blocks screenshots because almost every screen shows tax data.",
   "ff26": "Signing requests to ARCA from React Native, whose Hermes engine ships without Node's or the browser's cryptography tools. I validated it on an Android emulator against ARCA's test environment.",
   "ff27": "Testing the whole flow without depending on ARCA: the tests run against a simulated service, and CI checks on every PR that the simulator cannot reach the published build, where it would produce fake authorisations.",
-  "ff28": "<strong>Status:</strong> in production. It issues real invoices through ARCA and is distributed as an Android APK; it is not in the app stores yet.",
+  "ff28": "<strong>Status:</strong> in production. It issues real invoices through ARCA and is distributed as an Android APK, published on GitHub with its SHA-256 checksum; it is not in the app stores yet.",
   "ff29": "<strong>Several phones per taxpayer</strong>, each with its own certificate, that fetch from ARCA the invoices issued on the others.",
   "ff30": "<strong>ARCA setup steps in a single visit</strong>, with the option to send them to your accountant to do for you.",
+  "ff31": "Download APK",
 
   /* --- Modal: Ferretería San Francisco --- */
   "t077": "Coordination · QA · Deployment",
